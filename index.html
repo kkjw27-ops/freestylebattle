@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>RAP BATTLE — 프리스타일 랩 배틀</title>
+<meta name="description" content="모르는 사람과 실시간 음성 프리스타일 랩 배틀. 무료 비트, 방청객 투표, AI 채점.">
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<style>
+:root{--bg:#0a0a0f;--card:#15151f;--card2:#1d1d2b;--line:#2a2a3d;--txt:#f4f1e8;--mut:#9a97ad;--gold:#f5c518;--red:#ff3b5c;--blue:#3b82f6;--grn:#22c55e}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--txt);font-family:-apple-system,'Segoe UI','Malgun Gothic',sans-serif;min-height:100dvh;background-image:radial-gradient(600px 300px at 20% -5%,rgba(245,197,24,.14),transparent),radial-gradient(600px 300px at 90% 0%,rgba(255,59,92,.12),transparent)}
+.wrap{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:44px;font-weight:900;letter-spacing:-1px;line-height:1;text-align:center;margin:18px 0 4px}
+h1 .a{color:var(--gold)}h1 .b{color:var(--red)}
+.tag{text-align:center;color:var(--mut);margin-bottom:22px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+label{font-size:13px;color:var(--mut);display:block;margin-bottom:6px;font-weight:700}
+input[type=text]{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:12px;color:var(--txt);padding:14px;font-size:16px;outline:none}
+input[type=text]:focus{border-color:var(--gold)}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;padding:14px 8px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--mut);font-size:15px;font-weight:800;cursor:pointer}
+.seg button.on{background:var(--gold);color:#111;border-color:var(--gold)}
+.btn{display:block;width:100%;padding:17px;border:none;border-radius:14px;font-size:17px;font-weight:900;cursor:pointer;margin-top:10px}
+.btn-gold{background:var(--gold);color:#111}.btn-red{background:var(--red);color:#fff}
+.btn-ghost{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:8px}.row .btn{flex:1}
+.small{font-size:12px;color:var(--mut);line-height:1.6}
+.hidden{display:none!important}
+.status{text-align:center;padding:14px;border-radius:12px;background:var(--card2);border:1px dashed var(--line);font-weight:700;margin-bottom:14px}
+.spin{display:inline-block;width:16px;height:16px;border:3px solid var(--line);border-top-color:var(--gold);border-radius:50%;animation:sp 1s linear infinite;vertical-align:-3px;margin-right:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.vs{display:flex;align-items:stretch;gap:10px}
+.fighter{flex:1;border-radius:16px;padding:16px 10px;text-align:center;border:2px solid var(--line);background:var(--card2);transition:.2s}
+.fighter.red{border-color:rgba(255,59,92,.5)}.fighter.blue{border-color:rgba(59,130,246,.5)}
+.fighter.turn{box-shadow:0 0 0 2px var(--gold),0 0 24px rgba(245,197,24,.35);transform:scale(1.02)}
+.fighter .nick{font-size:19px;font-weight:900;word-break:break-all}
+.fighter .who{font-size:11px;color:var(--mut);font-weight:800;letter-spacing:2px}
+.fighter .score{font-size:34px;font-weight:900;margin-top:6px}
+.vsmid{align-self:center;font-size:22px;font-weight:900;color:var(--gold)}
+.meter{height:8px;background:#000;border-radius:99px;overflow:hidden;margin-top:10px}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--grn),var(--gold),var(--red));transition:width .08s}
+#timer{font-size:56px;font-weight:900;text-align:center;line-height:1.1}
+#phase{text-align:center;color:var(--gold);font-weight:900;font-size:16px;min-height:22px}
+#beatInfo{text-align:center;color:var(--mut);font-size:13px}
+.roster{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--card2);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:700}
+.chip.aud{color:var(--mut)}
+.voteBtns{display:flex;gap:10px}
+.voteBtns button{flex:1;padding:20px 6px;border-radius:14px;border:2px solid var(--line);background:var(--card2);color:var(--txt);font-size:16px;font-weight:900;cursor:pointer}
+.voteBtns button.selR{border-color:var(--red);background:rgba(255,59,92,.18)}
+.voteBtns button.selB{border-color:var(--blue);background:rgba(59,130,246,.18)}
+input[type=range]{width:100%;accent-color:var(--gold);height:36px}
+#transcript{font-size:13px;color:var(--mut);max-height:90px;overflow:auto;line-height:1.6;white-space:pre-wrap}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(80px);background:#222;color:#fff;padding:12px 20px;border-radius:99px;font-weight:800;transition:.25s;z-index:99;max-width:92vw;text-align:center}
+#toast.show{transform:translateX(-50%)}
+.winner{font-size:30px;font-weight:900;text-align:center}
+.danger{color:var(--red)}
+code{background:#000;padding:2px 7px;border-radius:6px;color:var(--gold)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1><span class="a">RAP</span> <span class="b">BATTLE</span></h1>
+<p class="tag">🎤 모르는 사람과 실시간 음성 프리스타일 · 얼굴 없이 보이스만</p>
+
+<section id="scrHome">
+<div class="card">
+<label>닉네임</label>
+<input type="text" id="nick" maxlength="12" placeholder="예: 붐뱁킬러">
+<label style="margin-top:16px">참여 방식</label>
+<div class="seg" id="roleSeg">
+<button data-role="battler" class="on">🎤 배틀러</button>
+<button data-role="audience">👀 방청객</button>
+</div>
+<label style="margin-top:16px">채점 방식 (방 만들 때 적용)</label>
+<div class="seg" id="scoreSeg">
+<button data-score="audience" class="on">👥 방청객 투표</button>
+<button data-score="ai">🤖 AI 채점</button>
+<button data-score="both">둘 다</button>
+</div>
+<button class="btn btn-red" id="btnRandom">⚡ 랜덤 매칭 시작</button>
+<button class="btn btn-gold" id="btnCreate">방 만들고 링크 공유</button>
+<div class="row" style="margin-top:10px">
+<input type="text" id="joinCode" placeholder="방 코드 입력" style="flex:1;text-transform:uppercase">
+<button class="btn btn-ghost" id="btnJoin" style="flex:0 0 110px;margin-top:0">입장</button>
+</div>
+<p class="small" style="margin-top:14px">⚠️ 만 14세 이상 권장. 상대방 음성이 실시간으로 들립니다. 욕설·혐오 발언 시 신고/차단으로 즉시 연결을 끊을 수 있어요. 배틀러는 마이크 권한이 필요합니다 (카메라는 쓰지 않아요).</p>
+</div>
+<div class="card small"><b style="color:var(--txt)">어떻게 진행되나요?</b><br>랜덤 비트가 깔리고 30초씩 번갈아 2라운드 프리스타일. 내 차례가 아니면 마이크가 자동으로 꺼져요. 방청객은 최대 10명까지 들어와 투표할 수 있고, AI 채점은 음성 인식으로 라임·플로우를 분석해요 (브라우저 지원 시).</div>
+</section>
+
+<section id="scrRoom" class="hidden">
+<div class="status" id="statusBox"><span class="spin"></span>연결 중…</div>
+<div class="card" id="shareCard">
+<label>친구 초대 링크 (방청객 최대 10명)</label>
+<div class="row">
+<input type="text" id="shareLink" readonly style="flex:1;font-size:13px">
+<button class="btn btn-gold" id="btnCopy" style="flex:0 0 96px;margin-top:0">복사</button>
+</div>
+<p class="small" id="roomCodeTxt" style="margin-top:8px"></p>
+</div>
+<div class="card">
+<div id="phase">대기 중</div>
+<div id="timer">--</div>
+<div id="beatInfo"></div>
+<div class="vs" style="margin-top:14px">
+<div class="fighter red" id="fRed"><div class="who">RED</div><div class="nick" id="nickRed">?</div><div class="score" id="scoreRed">-</div><div class="meter"><i id="meterRed"></i></div></div>
+<div class="vsmid">VS</div>
+<div class="fighter blue" id="fBlue"><div class="who">BLUE</div><div class="nick" id="nickBlue">?</div><div class="score" id="scoreBlue">-</div><div class="meter"><i id="meterBlue"></i></div></div>
+</div>
+<button class="btn btn-red hidden" id="btnStart">🔥 배틀 시작 (비트 랜덤)</button>
+<p class="small" id="hostHint" style="text-align:center;margin-top:8px"></p>
+</div>
+<div class="card hidden" id="voteCard">
+<label>🗳️ 누구의 벌스가 더 좋았나요? (라운드마다 투표)</label>
+<div class="voteBtns"><button id="voteRed">🔴 RED</button><button id="voteBlue">🔵 BLUE</button></div>
+<label style="margin-top:12px">점수 슬라이더 (0~100, 선택한 쪽에 반영)</label>
+<input type="range" id="voteSlider" min="0" max="100" value="80">
+<p class="small" id="voteInfo"></p>
+</div>
+<div class="card hidden" id="aiCard">
+<label>🤖 AI 채점 (실험 기능 · 음성 인식 기반 휴리스틱)</label>
+<div id="transcript">아직 인식된 가사가 없어요.</div>
+<p class="small" id="aiInfo"></p>
+</div>
+<div class="card"><label>참가자</label><div class="roster" id="roster"></div></div>
+<div class="row">
+<button class="btn btn-ghost" id="btnMute">🔇 내 마이크 끄기</button>
+<button class="btn btn-ghost danger" id="btnReport">🚨 신고·차단</button>
+</div>
+<button class="btn btn-ghost" id="btnLeave">나가기</button>
+</section>
+
+<section id="scrResult" class="hidden">
+<div class="card">
+<div class="winner" id="winnerTxt">🏆</div>
+<p class="small" id="resultDetail" style="text-align:center;margin-top:10px"></p>
+<button class="btn btn-gold" id="btnRematch">🔁 같은 방에서 재대결</button>
+<button class="btn btn-red" id="btnAgain">⚡ 새 랜덤 매칭</button>
+<button class="btn btn-ghost" id="btnHome">홈으로</button>
+</div>
+</section>
+</div>
+<div id="toast"></div>
+<div id="audioSink" class="hidden"></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600);};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+/* ============ BEAT ENGINE (WebAudio procedural) ============ */
+const BEATS=[
+ {name:'Boom Bap 클래식',bpm:90,kick:[0,7,10],snare:[4,12],hat:2,open:[14],bass:[0,-1,-1,0,-1,-1,3,-1,0,-1,-1,0,5,-1,3,-1],root:55},
+ {name:'Trap 하드',bpm:142,kick:[0,10],snare:[8],hat:1,open:[],bass:[0,-1,-1,-1,-1,-1,-1,-1,0,-1,-1,3,-1,-1,-1,-1],root:49},
+ {name:'Old School',bpm:96,kick:[0,6,10],snare:[4,12],hat:2,open:[],bass:[0,-1,0,-1,7,-1,5,-1,0,-1,0,-1,10,-1,7,-1],root:55},
+ {name:'Drill 다크',bpm:140,kick:[0,7,10],snare:[8],hat:1,open:[],bass:[0,-1,-1,-1,-1,-1,1,-1,-1,-1,0,-1,-1,-1,-1,-1],root:46.25},
+ {name:'West Coast 펑크',bpm:94,kick:[0,10],snare:[4,12],hat:2,open:[6,14],bass:[0,-1,-1,12,-1,-1,10,-1,0,-1,-1,7,-1,5,-1,3],root:65.4},
+ {name:'Lo-fi 칠',bpm:82,kick:[0,7],snare:[4,12],hat:2,open:[],bass:[0,-1,-1,-1,4,-1,-1,-1,7,-1,-1,-1,4,-1,-1,-1],root:55}
+];
+let AC=null,beatTimer=null,beatStep=0,nextStepTime=0,curBeat=null,noiseBuf=null;
+function audioCtx(){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();noiseBuf=AC.createBuffer(1,AC.sampleRate*0.5,AC.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;}if(AC.state==='suspended')AC.resume();return AC;}
+function kick(t){const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+0.12);g.gain.setValueAtTime(0.9,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.25);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+0.3);}
+function snare(t){const s=AC.createBufferSource();s.buffer=noiseBuf;const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=1800;const g=AC.createGain();g.gain.setValueAtTime(0.55,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.16);s.connect(f).connect(g).connect(AC.destination);s.start(t);s.stop(t+0.2);}
+function hat(t,open,vol){const s=AC.createBufferSource();s.buffer=noiseBuf;const f=AC.createBiquadFilter();f.type='highpass';f.frequency.value=7500;const g=AC.createGain();const dur=open?0.3:0.05;g.gain.setValueAtTime(vol||0.18,t);g.gain.exponentialRampToValueAtTime(0.001,t+dur);s.connect(f).connect(g).connect(AC.destination);s.start(t);s.stop(t+dur+0.05);}
+function bass(t,semi){const o=AC.createOscillator(),g=AC.createGain(),f=AC.createBiquadFilter();o.type='sine';o.frequency.value=curBeat.root*Math.pow(2,semi/12);f.type='lowpass';f.frequency.value=300;g.gain.setValueAtTime(0.5,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.32);o.connect(f).connect(g).connect(AC.destination);o.start(t);o.stop(t+0.35);}
+function scheduleStep(step,t){const b=curBeat;if(b.kick.includes(step))kick(t);if(b.snare.includes(step))snare(t);if(step%b.hat===0)hat(t,false,step%4===0?0.2:0.12);if(b.open.includes(step))hat(t,true,0.22);const bs=b.bass[step];if(bs>=0)bass(t,bs);}
+function startBeat(beatIdx,delaySec){audioCtx();stopBeat();curBeat=BEATS[beatIdx];beatStep=0;nextStepTime=AC.currentTime+(delaySec||0);const spb=60/curBeat.bpm/4;beatTimer=setInterval(()=>{while(nextStepTime<AC.currentTime+0.15){scheduleStep(beatStep,nextStepTime);nextStepTime+=spb;beatStep=(beatStep+1)%16;}},40);}
+function stopBeat(){if(beatTimer){clearInterval(beatTimer);beatTimer=null;}}
+
+/* ============ AI SCORING (heuristic) ============ */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let recog=null,transcript='',energySamples=[],analyser=null,energyTimer=null;
+function startAiCapture(stream){
+  transcript='';energySamples=[];
+  try{audioCtx();const src=AC.createMediaStreamSource(stream);analyser=AC.createAnalyser();analyser.fftSize=512;src.connect(analyser);
+    const buf=new Uint8Array(analyser.frequencyBinCount);
+    energyTimer=setInterval(()=>{analyser.getByteTimeDomainData(buf);let s=0;for(let i=0;i<buf.length;i++){const v=(buf[i]-128)/128;s+=v*v;}energySamples.push(Math.sqrt(s/buf.length));},120);
+  }catch(e){}
+  if(SR){try{recog=new SR();recog.lang='ko-KR';recog.continuous=true;recog.interimResults=false;
+    recog.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal){transcript+=e.results[i][0].transcript.trim()+'\n';$('transcript').textContent=transcript;}}};
+    recog.onerror=()=>{};recog.onend=()=>{if(recog&&recog._want)try{recog.start();}catch(e){}};
+    recog._want=true;recog.start();}catch(e){recog=null;}}
+}
+function stopAiCapture(){if(energyTimer)clearInterval(energyTimer);energyTimer=null;if(recog){recog._want=false;try{recog.stop();}catch(e){}recog=null;}}
+function aiScore(seconds){
+  const lines=transcript.split('\n').map(s=>s.trim()).filter(Boolean);
+  const words=transcript.replace(/\s+/g,' ').trim().split(' ').filter(Boolean);
+  const syll=(transcript.match(/[가-힣]/g)||[]).length+words.filter(w=>/[a-zA-Z]/.test(w)).length*1.5;
+  const rate=seconds>0?syll/seconds:0;                       // syllables per sec
+  const flow=Math.min(40,rate/4.5*40);                       // ~4.5 syl/s = full
+  const ends=lines.map(l=>l.slice(-2));let rhymeHits=0;
+  for(let i=1;i<ends.length;i++)if(ends[i]&&ends[i]===ends[i-1])rhymeHits++;
+  const rhyme=lines.length>1?Math.min(30,rhymeHits/(lines.length-1)*45):(lines.length?8:0);
+  const vocab=words.length?Math.min(15,new Set(words).size/words.length*18):0;
+  const avgE=energySamples.length?energySamples.reduce((a,b)=>a+b,0)/energySamples.length:0;
+  const active=energySamples.length?energySamples.filter(e=>e>0.03).length/energySamples.length:0;
+  const energy=Math.min(15,active*15);
+  const total=Math.round(Math.min(100,flow+rhyme+vocab+energy));
+  return {total,flow:Math.round(flow),rhyme:Math.round(rhyme),vocab:Math.round(vocab),energy:Math.round(energy),lines:lines.length,rate:+rate.toFixed(1),hasSpeech:!!SR&&lines.length>0};
+}
+
+/* ============ STATE & NETWORKING (PeerJS cloud broker, WebRTC audio mesh) ============ */
+const S={nick:'',role:'battler',scoreMode:'audience',peer:null,myId:null,isHost:false,roomId:null,
+  conns:new Map(),calls:new Map(),peers:new Map(),localStream:null,muted:false,
+  battle:null,myVote:null,blocked:new Set(JSON.parse(localStorage.getItem('rb_blocked')||'[]'))};
+const TURN_SEC=30,ROUNDS=2,MAX_AUD=10;
+function myInfo(){return{id:S.myId,nick:S.nick,role:S.role};}
+function rosterList(){return[myInfo(),...[...S.peers.values()].filter(p=>p.id!==S.myId)];}
+function battlers(){return rosterList().filter(p=>p.role==='battler');}
+function audience(){return rosterList().filter(p=>p.role==='audience');}
+function setStatus(html){$('statusBox').innerHTML=html;}
+function show(id){['scrHome','scrRoom','scrResult'].forEach(x=>$(x).classList.toggle('hidden',x!==id));window.scrollTo(0,0);}
+
+async function getMic(){
+  if(S.role!=='battler')return null;
+  if(S.localStream)return S.localStream;
+  try{S.localStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true},video:false});}
+  catch(e){toast('마이크 권한이 필요해요. 브라우저 설정에서 허용해 주세요.');throw e;}
+  return S.localStream;
+}
+function setMicEnabled(on){if(S.localStream)S.localStream.getAudioTracks().forEach(t=>t.enabled=on&&!S.muted);}
+
+function attachAudio(peerId,stream){
+  let el=document.getElementById('aud-'+peerId);
+  if(!el){el=document.createElement('audio');el.id='aud-'+peerId;el.autoplay=true;el.playsInline=true;$('audioSink').appendChild(el);}
+  el.srcObject=stream;el.play().catch(()=>{});
+  meterLoop(peerId,stream);
+}
+const meterState={};
+function meterLoop(peerId,stream){
+  try{audioCtx();const src=AC.createMediaStreamSource(stream);const an=AC.createAnalyser();an.fftSize=256;src.connect(an);
+  meterState[peerId]=an;const buf=new Uint8Array(an.frequencyBinCount);
+  (function loop(){if(!meterState[peerId])return;an.getByteTimeDomainData(buf);let s=0;for(let i=0;i<buf.length;i++){const v=(buf[i]-128)/128;s+=v*v;}
+    const lvl=Math.min(100,Math.sqrt(s/buf.length)*320);
+    if(S.battle){if(peerId===S.battle.red)$('meterRed').style.width=lvl+'%';if(peerId===S.battle.blue)$('meterBlue').style.width=lvl+'%';}
+    requestAnimationFrame(loop);})();}catch(e){}
+}
+
+function sendTo(id,msg){const c=S.conns.get(id);if(c&&c.open)c.send(msg);}
+function broadcast(msg){S.conns.forEach(c=>{if(c.open)c.send(msg);});}
+
+function setupDataConn(conn){
+  S.conns.set(conn.peer,conn);
+  conn.on('open',()=>{
+    conn.send({t:'hello',info:myInfo()});
+    if(S.isHost){conn.send({t:'roster',peers:rosterList(),scoreMode:S.scoreMode,battle:S.battle});}
+  });
+  conn.on('data',msg=>handleMsg(conn.peer,msg));
+  conn.on('close',()=>dropPeer(conn.peer));
+  conn.on('error',()=>dropPeer(conn.peer));
+}
+function callPeer(peerId){
+  if(S.calls.has(peerId)||peerId===S.myId)return;
+  const call=S.peer.call(peerId,S.localStream||undefined);
+  if(!call)return;
+  S.calls.set(peerId,call);
+  call.on('stream',st=>attachAudio(peerId,st));
+  call.on('close',()=>S.calls.delete(peerId));
+  call.on('error',()=>S.calls.delete(peerId));
+}
+function connectTo(peerId){
+  if(peerId===S.myId||S.conns.has(peerId)||S.blocked.has(peerId))return;
+  setupDataConn(S.peer.connect(peerId,{reliable:true}));
+  callPeer(peerId);
+}
+function dropPeer(peerId){
+  S.conns.delete(peerId);S.peers.delete(peerId);
+  const c=S.calls.get(peerId);if(c){try{c.close();}catch(e){}S.calls.delete(peerId);}
+  delete meterState[peerId];
+  const el=document.getElementById('aud-'+peerId);if(el)el.remove();
+  if(S.isHost)broadcastRoster();
+  renderRoom();
+}
+function broadcastRoster(){broadcast({t:'roster',peers:rosterList(),scoreMode:S.scoreMode});}
+
+function handleMsg(from,msg){
+  if(!msg||!msg.t)return;
+  if(msg.t==='hello'){
+    if(S.blocked.has(from)){sendTo(from,{t:'blocked'});dropPeer(from);return;}
+    if(S.isHost&&msg.info.role==='audience'&&audience().length>=MAX_AUD){sendTo(from,{t:'full'});setTimeout(()=>dropPeer(from),300);return;}
+    S.peers.set(from,msg.info);
+    // mesh: connect to everyone the host knows about
+    if(S.isHost)broadcastRoster();
+    renderRoom();
+  }
+  else if(msg.t==='roster'){
+    (msg.peers||[]).forEach(p=>{if(p.id!==S.myId){S.peers.set(p.id,p);connectTo(p.id);}});
+    if(msg.scoreMode)S.scoreMode=msg.scoreMode;
+    if(msg.battle&&!S.battle)applyBattle(msg.battle,true);
+    renderRoom();
+  }
+  else if(msg.t==='busy'){toast('상대가 이미 배틀 중이에요. 다시 매칭합니다…');leaveRoom(true);setTimeout(()=>randomMatch(),600);}
+  else if(msg.t==='full'){toast('방청객이 가득 찼어요 (최대 10명)');leaveRoom();}
+  else if(msg.t==='blocked'){toast('연결이 차단됐어요');leaveRoom();}
+  else if(msg.t==='start'){applyBattle(msg.battle);}
+  else if(msg.t==='vote'){if(S.isHost&&S.battle){S.battle.votes[from]=msg.vote;broadcast({t:'votes',votes:S.battle.votes});renderScores();}}
+  else if(msg.t==='votes'){if(S.battle){S.battle.votes=msg.votes;renderScores();}}
+  else if(msg.t==='ai'){if(S.isHost&&S.battle){const prev=(S.battle.ai[from]||{}).score||0;S.battle.ai[from]={score:prev+msg.ai.score};broadcast({t:'ais',ai:S.battle.ai});renderScores();}}
+  else if(msg.t==='ais'){if(S.battle){S.battle.ai=msg.ai;renderScores();}}
+  else if(msg.t==='result'){showResult(msg.result);}
+  else if(msg.t==='rematch'){show('scrRoom');if(S.isHost)maybeShowStart();}
+}
+
+function newPeer(id){
+  return new Promise((resolve,reject)=>{
+    const p=id?new Peer(id):new Peer();
+    const to=setTimeout(()=>reject(new Error('timeout')),12000);
+    p.on('open',pid=>{clearTimeout(to);resolve(p);});
+    p.on('error',e=>{clearTimeout(to);reject(e);});
+  });
+}
+function wirePeer(p){
+  S.peer=p;S.myId=p.id;
+  p.on('connection',conn=>{
+    if(S.blocked.has(conn.peer)){conn.on('open',()=>{conn.send({t:'blocked'});conn.close();});return;}
+    setupDataConn(conn);
+  });
+  p.on('call',call=>{
+    if(S.blocked.has(call.peer))return;
+    call.answer(S.localStream||undefined);
+    S.calls.set(call.peer,call);
+    call.on('stream',st=>attachAudio(call.peer,st));
+    call.on('close',()=>S.calls.delete(call.peer));
+  });
+  p.on('disconnected',()=>{try{p.reconnect();}catch(e){}});
+  p.on('error',e=>{if(e.type==='peer-unavailable')toast('상대를 찾을 수 없어요. 코드/링크를 확인해 주세요.');});
+}
+
+/* ============ ROOM ENTRY ============ */
+function roomCodeFromId(id){return id.replace('rapbattle-room-','').toUpperCase();}
+function enterRoomUI(){
+  show('scrRoom');
+  const isRoom=S.roomId&&S.roomId.startsWith('rapbattle-room-');
+  $('shareCard').classList.toggle('hidden',!isRoom);
+  if(isRoom){
+    const link=location.origin+location.pathname+'?room='+roomCodeFromId(S.roomId);
+    $('shareLink').value=link;
+    $('roomCodeTxt').innerHTML='방 코드 <code>'+roomCodeFromId(S.roomCode||S.roomId)+'</code> · 링크를 공유하면 방청객/상대가 바로 들어와요';
+  }
+  $('aiCard').classList.toggle('hidden',!(S.scoreMode==='ai'||S.scoreMode==='both'));
+  renderRoom();
+}
+async function createRoom(){
+  await getMic();
+  const code=Math.random().toString(36).slice(2,8).toUpperCase();
+  S.isHost=true;S.roomId='rapbattle-room-'+code.toLowerCase();
+  wirePeer(await newPeer(S.roomId));
+  enterRoomUI();
+  setStatus('방이 열렸어요. 링크를 공유하거나 상대를 기다리세요 🎤');
+}
+async function joinRoom(code){
+  await getMic();
+  S.isHost=false;S.roomId='rapbattle-room-'+code.trim().toLowerCase();
+  wirePeer(await newPeer());
+  enterRoomUI();
+  setStatus('<span class="spin"></span>방에 입장 중…');
+  connectTo(S.roomId);
+  setTimeout(()=>{if(S.conns.size===0)setStatus('방을 찾을 수 없어요. 코드가 맞는지, 방장이 접속 중인지 확인해 주세요.');},8000);
+}
+/* Random match: claim a lobby slot ID; if taken, that peer is waiting -> connect to them. */
+async function randomMatch(){
+  S.role='battler';await getMic();
+  show('scrRoom');$('shareCard').classList.add('hidden');
+  setStatus('<span class="spin"></span>랜덤 상대를 찾는 중…');
+  for(let slot=1;slot<=20;slot++){
+    const lobbyId='rapbattle-lobby-'+slot;
+    try{
+      const p=await newPeer(lobbyId);
+      S.isHost=true;S.roomId=lobbyId;wirePeer(p);enterRoomUI();
+      setStatus('<span class="spin"></span>상대를 기다리는 중… (다른 사람이 랜덤 매칭을 누르면 연결돼요)');
+      return;
+    }catch(e){
+      if(e&&e.type==='unavailable-id'){
+        // someone is waiting in this slot -> join them
+        S.isHost=false;S.roomId=lobbyId;
+        wirePeer(await newPeer());enterRoomUI();
+        setStatus('<span class="spin"></span>상대와 연결 중…');
+        connectTo(lobbyId);
+        return;
+      }
+      throw e;
+    }
+  }
+  toast('지금은 매칭이 몰려 있어요. 잠시 후 다시 시도해 주세요.');
+}
+function leaveRoom(silent){
+  stopBeat();stopAiCapture();clearInterval(S._tick);
+  S.conns.forEach(c=>{try{c.close();}catch(e){}});
+  S.calls.forEach(c=>{try{c.close();}catch(e){}});
+  if(S.peer){try{S.peer.destroy();}catch(e){}}
+  S.peer=null;S.conns.clear();S.calls.clear();S.peers.clear();S.battle=null;S.isHost=false;S.roomId=null;
+  if(!silent)show('scrHome');
+}
+
+/* ============ BATTLE FLOW (host authoritative) ============ */
+function maybeShowStart(){
+  const bs=battlers();
+  const can=S.isHost&&bs.length>=2&&!S.battle;
+  $('btnStart').classList.toggle('hidden',!can);
+  $('hostHint').textContent=S.isHost?(bs.length<2?'배틀러가 2명이 되면 시작할 수 있어요':'준비 완료! 시작 버튼을 누르세요'):'방장이 시작하면 자동으로 진행돼요';
+}
+function renderRoom(){
+  const bs=battlers(),aud=audience();
+  const red=bs[0],blue=bs[1];
+  $('nickRed').textContent=red?red.nick:'대기 중';
+  $('nickBlue').textContent=blue?blue.nick:'대기 중';
+  $('roster').innerHTML=rosterList().map(p=>'<span class="chip'+(p.role==='audience'?' aud':'')+'">'+(p.role==='audience'?'👀 ':'🎤 ')+escapeHtml(p.nick)+(p.id===S.myId?' (나)':'')+'</span>').join('');
+  if(!S.battle)setStatus(bs.length>=2?'배틀러 2명 준비 완료 🔥 방청객 '+aud.length+'/'+MAX_AUD:'배틀러 대기 중 ('+bs.length+'/2) · 방청객 '+aud.length+'/'+MAX_AUD);
+  $('voteCard').classList.toggle('hidden',!(S.role==='audience'&&(S.scoreMode==='audience'||S.scoreMode==='both')));
+  maybeShowStart();
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+function hostStart(){
+  const bs=battlers();if(bs.length<2)return;
+  const battle={red:bs[0].id,blue:bs[1].id,redNick:bs[0].nick,blueNick:bs[1].nick,
+    beat:Math.floor(Math.random()*BEATS.length),startAt:Date.now()+3500,
+    scoreMode:S.scoreMode,votes:{},ai:{}};
+  broadcast({t:'start',battle});
+  applyBattle(battle);
+}
+function applyBattle(battle,late){
+  S.battle=battle;S.myVote=null;
+  $('voteRed').className='';$('voteBlue').className='';$('voteInfo').textContent='';
+  $('nickRed').textContent=battle.redNick;$('nickBlue').textContent=battle.blueNick;
+  $('scoreRed').textContent='-';$('scoreBlue').textContent='-';
+  $('beatInfo').textContent='🎧 '+BEATS[battle.beat].name+' · '+BEATS[battle.beat].bpm+' BPM';
+  $('aiCard').classList.toggle('hidden',!(battle.scoreMode==='ai'||battle.scoreMode==='both'));
+  show('scrRoom');$('btnStart').classList.add('hidden');
+  const delay=Math.max(0,(battle.startAt-Date.now())/1000);
+  startBeat(battle.beat,delay);
+  clearInterval(S._tick);
+  let aiStartedFor=-1;
+  S._tick=setInterval(()=>{
+    const now=Date.now();
+    const elapsed=(now-battle.startAt)/1000;
+    if(elapsed<0){$('phase').textContent='🎤 곧 시작합니다…';$('timer').textContent=Math.ceil(-elapsed);setMicEnabled(false);return;}
+    const turnLen=TURN_SEC+3; // 30s rap + 3s vote/switch gap
+    const turnIdx=Math.floor(elapsed/turnLen);
+    const totalTurns=ROUNDS*2;
+    if(turnIdx>=totalTurns){finishBattle();return;}
+    const inTurn=elapsed-turnIdx*turnLen;
+    const round=Math.floor(turnIdx/2)+1;
+    const turnId=turnIdx%2===0?battle.red:battle.blue;
+    const turnNick=turnIdx%2===0?battle.redNick:battle.blueNick;
+    $('fRed').classList.toggle('turn',turnId===battle.red&&inTurn<TURN_SEC);
+    $('fBlue').classList.toggle('turn',turnId===battle.blue&&inTurn<TURN_SEC);
+    if(inTurn<TURN_SEC){
+      $('phase').textContent='라운드 '+round+' · '+turnNick+'의 차례 🔥';
+      $('timer').textContent=Math.ceil(TURN_SEC-inTurn);
+      setMicEnabled(S.myId===turnId);
+      if(S.myId===turnId&&aiStartedFor!==turnIdx&&(battle.scoreMode==='ai'||battle.scoreMode==='both')){
+        aiStartedFor=turnIdx;startAiCapture(S.localStream);
+      }
+    }else{
+      $('phase').textContent='라운드 '+round+' 종료 · 투표/교체 시간 🗳️';
+      $('timer').textContent=Math.ceil(turnLen-inTurn);
+      setMicEnabled(false);
+      if(aiStartedFor===turnIdx){aiStartedFor=-2;stopAiCapture();
+        const sc=aiScore(TURN_SEC);
+        $('aiInfo').textContent='내 AI 점수 '+sc.total+'점 (플로우 '+sc.flow+' · 라임 '+sc.rhyme+' · 어휘 '+sc.vocab+' · 에너지 '+sc.energy+')'+(sc.hasSpeech?'':' · 음성 인식 미지원/무음이라 에너지 위주로 채점됐어요');
+        const msg={t:'ai',ai:{turn:turnIdx,score:sc.total}};
+        if(S.isHost){const prev=(S.battle.ai[S.myId]||{}).score||0;S.battle.ai[S.myId]={score:prev+msg.ai.score};broadCastAi();}else sendTo(hostId(),msg);
+      }
+    }
+  },200);
+}
+function hostId(){return S.isHost?S.myId:S.roomId;}
+function broadCastAi(){broadcast({t:'ais',ai:S.battle.ai});renderScores();}
+function currentScores(){
+  if(!S.battle)return{red:0,blue:0,detail:''};
+  let red=0,blue=0;const parts=[];
+  const votes=Object.values(S.battle.votes||{});
+  if(S.battle.scoreMode!=='ai'){
+    votes.forEach(v=>{if(v.side==='red')red+=v.score;else blue+=v.score;});
+    parts.push('방청객 투표 '+votes.length+'표');
+  }
+  if(S.battle.scoreMode!=='audience'){
+    const ai=S.battle.ai||{};
+    Object.entries(ai).forEach(([id,a])=>{if(id===S.battle.red)red+=a.score;else if(id===S.battle.blue)blue+=a.score;});
+    parts.push('AI 채점 반영');
+  }
+  return{red,blue,detail:parts.join(' · ')};
+}
+function renderScores(){const s=currentScores();$('scoreRed').textContent=s.red;$('scoreBlue').textContent=s.blue;}
+function finishBattle(){
+  clearInterval(S._tick);stopBeat();stopAiCapture();setMicEnabled(true);
+  const s=currentScores();
+  const result={redNick:S.battle.redNick,blueNick:S.battle.blueNick,red:s.red,blue:s.blue,detail:s.detail};
+  if(S.isHost)broadcast({t:'result',result});
+  showResult(result);
+}
+function showResult(r){
+  clearInterval(S._tick);stopBeat();setMicEnabled(true);
+  const win=r.red===r.blue?null:(r.red>r.blue?r.redNick:r.blueNick);
+  $('winnerTxt').textContent=win?'🏆 '+win+' 승리!':'🤝 무승부!';
+  $('resultDetail').innerHTML=escapeHtml(r.redNick)+' <b>'+r.red+'</b> : <b>'+r.blue+'</b> '+escapeHtml(r.blueNick)+'<br>'+escapeHtml(r.detail||'');
+  S.battle=null;
+  show('scrResult');
+}
+
+/* ============ UI WIRING ============ */
+function segWire(id,attr,cb){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...$(id).children].forEach(x=>x.classList.toggle('on',x===b));cb(b.dataset[attr]);});}
+segWire('roleSeg','role',v=>S.role=v);
+segWire('scoreSeg','score',v=>S.scoreMode=v);
+function readNick(){S.nick=$('nick').value.trim()||('래퍼'+Math.floor(Math.random()*900+100));localStorage.setItem('rb_nick',S.nick);return S.nick;}
+$('nick').value=localStorage.getItem('rb_nick')||'';
+$('btnRandom').onclick=async()=>{readNick();try{await randomMatch();}catch(e){toast('매칭에 실패했어요. 네트워크를 확인해 주세요.');show('scrHome');}};
+$('btnCreate').onclick=async()=>{readNick();try{await createRoom();}catch(e){toast('방 만들기에 실패했어요.');show('scrHome');}};
+$('btnJoin').onclick=async()=>{readNick();const c=$('joinCode').value.trim();if(!c){toast('방 코드를 입력해 주세요');return;}try{await joinRoom(c);}catch(e){toast('입장에 실패했어요.');show('scrHome');}};
+$('btnCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('shareLink').value);toast('링크가 복사됐어요 🔗');}catch(e){$('shareLink').select();document.execCommand('copy');toast('링크가 복사됐어요 🔗');}};
+$('btnStart').onclick=hostStart;
+function castVote(side){
+  if(!S.battle){toast('배틀이 시작되면 투표할 수 있어요');return;}
+  S.myVote={side,score:+$('voteSlider').value};
+  $('voteRed').className=side==='red'?'selR':'';$('voteBlue').className=side==='blue'?'selB':'';
+  $('voteInfo').textContent=(side==='red'?S.battle.redNick:S.battle.blueNick)+'에게 '+S.myVote.score+'점 투표했어요 (다시 누르면 변경)';
+  if(S.isHost){S.battle.votes[S.myId]=S.myVote;broadcast({t:'votes',votes:S.battle.votes});renderScores();}
+  else sendTo(hostId(),{t:'vote',vote:S.myVote});
+}
+$('voteRed').onclick=()=>castVote('red');
+$('voteBlue').onclick=()=>castVote('blue');
+$('voteSlider').oninput=()=>{if(S.myVote)castVote(S.myVote.side);};
+$('btnMute').onclick=()=>{S.muted=!S.muted;setMicEnabled(!S.battle);$('btnMute').textContent=S.muted?'🎤 내 마이크 켜기':'🔇 내 마이크 끄기';};
+$('btnReport').onclick=()=>{
+  const others=[...S.peers.keys()];
+  if(confirm('상대를 신고하고 차단할까요? 연결이 즉시 끊기고, 이 기기에서는 다시 매칭되지 않아요.')){
+    others.forEach(id=>S.blocked.add(id));
+    localStorage.setItem('rb_blocked',JSON.stringify([...S.blocked]));
+    toast('차단했어요. 연결을 종료합니다.');
+    leaveRoom();
+  }
+};
+$('btnLeave').onclick=()=>leaveRoom();
+$('btnRematch').onclick=()=>{show('scrRoom');broadcast({t:'rematch'});renderRoom();maybeShowStart();};
+$('btnAgain').onclick=async()=>{leaveRoom(true);try{await randomMatch();}catch(e){show('scrHome');}};
+$('btnHome').onclick=()=>leaveRoom();
+
+/* Deep link: ?room=CODE (audience by default, battler if slot free is decided by role choice) */
+(function(){
+  const q=new URLSearchParams(location.search);
+  const room=q.get('room');
+  if(room){
+    $('joinCode').value=room.toUpperCase();
+    S.role='audience';
+    [...$('roleSeg').children].forEach(b=>b.classList.toggle('on',b.dataset.role==='audience'));
+    toast('초대 링크로 들어왔어요. 닉네임을 정하고 입장 버튼을 누르세요 👀');
+  }
+})();
+</script>
+</body>
+</html>
