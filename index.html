@@ -5,14 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>RAP BATTLE — 프리스타일 랩 배틀</title>
 <meta name="description" content="모르는 사람과 실시간 음성 프리스타일 랩 배틀. 무료 비트, 방청객 투표, AI 채점.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Spray+Paint&family=Bungee&family=Black+Han+Sans&family=Jua&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
 :root{--bg:#0a0a0f;--card:#15151f;--card2:#1d1d2b;--line:#2a2a3d;--txt:#f4f1e8;--mut:#9a97ad;--gold:#f5c518;--red:#ff3b5c;--blue:#3b82f6;--grn:#22c55e}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{background:var(--bg);color:var(--txt);font-family:-apple-system,'Segoe UI','Malgun Gothic',sans-serif;min-height:100dvh;background-image:radial-gradient(600px 300px at 20% -5%,rgba(245,197,24,.14),transparent),radial-gradient(600px 300px at 90% 0%,rgba(255,59,92,.12),transparent)}
 .wrap{max-width:640px;margin:0 auto;padding:20px 16px 48px}
-h1{font-size:44px;font-weight:900;letter-spacing:-1px;line-height:1;text-align:center;margin:18px 0 4px}
-h1 .a{color:var(--gold)}h1 .b{color:var(--red)}
+.titleWrap{text-align:center;margin:22px 0 6px;transform:rotate(-2deg)}
+h1{font-family:'Rubik Spray Paint','Bungee',cursive;font-size:clamp(44px,13vw,68px);font-weight:400;letter-spacing:1px;line-height:1.05;display:inline-block;
+background:linear-gradient(100deg,#ffe45e 0%,var(--gold) 28%,#ff7a18 52%,var(--red) 78%,#b537f2 100%);
+-webkit-background-clip:text;background-clip:text;color:transparent;
+filter:drop-shadow(3px 3px 0 #111) drop-shadow(0 0 14px rgba(245,197,24,.45)) drop-shadow(0 0 26px rgba(255,59,92,.35));
+animation:titlePulse 2.2s ease-in-out infinite}
+@keyframes titlePulse{0%,100%{filter:drop-shadow(3px 3px 0 #111) drop-shadow(0 0 10px rgba(245,197,24,.35)) drop-shadow(0 0 18px rgba(255,59,92,.25))}50%{filter:drop-shadow(3px 3px 0 #111) drop-shadow(0 0 20px rgba(245,197,24,.65)) drop-shadow(0 0 34px rgba(255,59,92,.5))}}
+.bolt{display:inline-block;width:30px;height:44px;vertical-align:-4px;margin:0 2px;animation:zap 1.6s steps(1) infinite}
+.bolt path{fill:#ffe45e;stroke:#111;stroke-width:1.5;filter:drop-shadow(0 0 8px rgba(255,228,94,.95)) drop-shadow(0 0 18px rgba(245,197,24,.7))}
+.bolt.r{transform:scaleX(-1) rotate(12deg)}
+.bolt.l{transform:rotate(-12deg)}
+@keyframes zap{0%,86%,100%{opacity:1}88%{opacity:.25}90%{opacity:1}93%{opacity:.4}95%{opacity:1}}
+.tag{font-weight:800;letter-spacing:3px}
+.scoreBar{height:10px;background:#000;border-radius:99px;overflow:hidden;margin:4px 0 12px}
+.scoreBar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#ff7a18,var(--red));border-radius:99px;transition:width .6s}
+.scoreRow{display:flex;justify-content:space-between;font-size:14px;font-weight:800}
+#soloScore{font-size:72px;font-weight:900;text-align:center;line-height:1;color:var(--gold);text-shadow:0 0 24px rgba(245,197,24,.45)}
+#soloTimer{font-size:56px;font-weight:900;text-align:center;line-height:1.1}
+#soloPhase{text-align:center;color:var(--gold);font-weight:900;font-size:16px;min-height:22px}
+#soloBeat{text-align:center;color:var(--mut);font-size:13px}
+#soloTranscript{font-size:13px;color:var(--mut);max-height:110px;overflow:auto;line-height:1.6;white-space:pre-wrap}
 .tag{text-align:center;color:var(--mut);margin-bottom:22px;font-size:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
 label{font-size:13px;color:var(--mut);display:block;margin-bottom:6px;font-weight:700}
@@ -58,11 +80,63 @@ input[type=range]{width:100%;accent-color:var(--gold);height:36px}
 .winner{font-size:30px;font-weight:900;text-align:center}
 .danger{color:var(--red)}
 code{background:#000;padding:2px 7px;border-radius:6px;color:var(--gold)}
+
+/* ===== FUNKY GRAFFITI UI (whole app) ===== */
+:root{--ink:#0d0d12;--pink:#ff3b5c;--violet:#b537f2;--cyan:#22d3ee;--lime:#a3e635}
+body{background-image:radial-gradient(650px 320px at 15% -5%,rgba(245,197,24,.20),transparent),radial-gradient(650px 320px at 95% 0%,rgba(255,59,92,.18),transparent),radial-gradient(500px 400px at 50% 110%,rgba(181,55,242,.14),transparent)}
+.tag{font-family:'Black Han Sans','Jua',sans-serif;font-size:17px;letter-spacing:6px;color:#ffe45e;text-shadow:2px 2px 0 #111,0 0 16px rgba(245,197,24,.55)}
+.card{background:linear-gradient(160deg,#1b1b28,#12121c);border:3px solid #000;border-radius:20px;box-shadow:6px 6px 0 #000,0 0 0 2px rgba(245,197,24,.25),0 0 26px rgba(181,55,242,.12);position:relative}
+label{font-family:'Black Han Sans','Jua','Rubik Spray Paint',sans-serif;font-size:17px;font-weight:400;letter-spacing:2px;color:#ffe45e;text-shadow:2px 2px 0 #111,0 0 12px rgba(245,197,24,.45);margin-bottom:9px;transform:rotate(-.6deg)}
+input[type=text]{background:#0c0c14;border:3px solid #000;border-radius:14px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.08),4px 4px 0 rgba(0,0,0,.7);font-weight:700}
+input[type=text]:focus{border-color:var(--gold);box-shadow:inset 0 0 0 2px rgba(245,197,24,.5),4px 4px 0 #000,0 0 18px rgba(245,197,24,.5)}
+input[type=text]::placeholder{color:#6f6c85;font-weight:600}
+.seg{gap:10px}
+.seg button{font-family:'Black Han Sans','Jua',sans-serif;font-size:16px;font-weight:400;letter-spacing:1px;padding:15px 8px;border-radius:14px;border:3px solid #000;background:#23233a;color:#b9b6cc;box-shadow:4px 4px 0 #000;transition:transform .12s,box-shadow .12s,background .12s,color .12s}
+.seg button:hover{transform:rotate(-1.2deg) translateY(-2px);box-shadow:6px 6px 0 #000;color:#fff}
+.seg button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #000}
+.seg button.on{background:linear-gradient(100deg,#ffe45e,var(--gold) 45%,#ff7a18);color:#111;border-color:#000;box-shadow:4px 4px 0 #000,0 0 20px rgba(245,197,24,.65);transform:rotate(-1deg)}
+.btn{font-family:'Black Han Sans','Jua',sans-serif;font-size:19px;font-weight:400;letter-spacing:1px;padding:18px;border:3px solid #000!important;border-radius:16px;box-shadow:5px 5px 0 #000;transition:transform .12s,box-shadow .12s,filter .12s}
+.btn:hover{transform:rotate(-1deg) translateY(-2px) scale(1.01);box-shadow:7px 7px 0 #000;filter:brightness(1.07)}
+.btn:active{transform:translate(4px,4px) rotate(0);box-shadow:1px 1px 0 #000}
+.btn:disabled{opacity:.4;transform:none}
+.btn-gold{background:linear-gradient(100deg,#ffe45e,var(--gold) 40%,#ff7a18 85%,var(--pink));color:#111;text-shadow:0 1px 0 rgba(255,255,255,.35)}
+.btn-red{background:linear-gradient(100deg,#ff7a18,var(--pink) 55%,var(--violet));color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,.45);box-shadow:5px 5px 0 #000,0 0 22px rgba(255,59,92,.45)}
+.btn-ghost{background:#23233a;color:var(--txt)}
+#btnSolo{background:linear-gradient(100deg,var(--cyan),#3b82f6 55%,var(--violet));color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,.45);box-shadow:5px 5px 0 #000,0 0 22px rgba(34,211,238,.4)}
+#btnRandom{font-size:21px}
+.status{font-family:'Jua',sans-serif;font-size:16px;letter-spacing:1px;background:#0c0c14;border:3px dashed rgba(245,197,24,.6);border-radius:16px;box-shadow:4px 4px 0 #000}
+.fighter{border:3px solid #000;border-radius:18px;box-shadow:5px 5px 0 #000}
+.fighter.red{background:linear-gradient(165deg,rgba(255,59,92,.28),#1d1d2b 65%)}
+.fighter.blue{background:linear-gradient(165deg,rgba(59,130,246,.30),#1d1d2b 65%)}
+.fighter.turn{box-shadow:5px 5px 0 #000,0 0 0 3px var(--gold),0 0 30px rgba(245,197,24,.6);transform:rotate(-1.2deg) scale(1.03)}
+.fighter .nick{font-family:'Black Han Sans','Jua',sans-serif;font-weight:400;letter-spacing:1px;text-shadow:2px 2px 0 #111}
+.fighter .who{font-family:'Bungee',sans-serif;color:#ffe45e}
+.fighter .score{font-family:'Bungee','Black Han Sans',sans-serif;text-shadow:3px 3px 0 #111,0 0 16px rgba(245,197,24,.5)}
+.vsmid{font-family:'Rubik Spray Paint','Bungee',cursive;font-size:30px;background:linear-gradient(100deg,#ffe45e,#ff7a18,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(2px 2px 0 #111);transform:rotate(-6deg)}
+#timer,#soloTimer{font-family:'Bungee','Black Han Sans',sans-serif;color:#ffe45e;text-shadow:4px 4px 0 #111,0 0 26px rgba(245,197,24,.6)}
+#phase,#soloPhase{font-family:'Black Han Sans','Jua',sans-serif;font-size:19px;font-weight:400;letter-spacing:1px;text-shadow:2px 2px 0 #111}
+#soloScore{font-family:'Bungee','Black Han Sans',sans-serif;text-shadow:4px 4px 0 #111,0 0 30px rgba(245,197,24,.7)}
+.scoreRow{font-family:'Jua',sans-serif;font-size:15px}
+.chip{font-family:'Jua',sans-serif;border:2px solid #000;background:linear-gradient(100deg,#2a2a44,#1d1d2b);box-shadow:3px 3px 0 #000;transform:rotate(-1deg)}
+.chip.aud{transform:rotate(1deg)}
+.voteBtns button{font-family:'Black Han Sans','Jua',sans-serif;font-size:18px;font-weight:400;border:3px solid #000;border-radius:16px;box-shadow:5px 5px 0 #000;transition:transform .12s,box-shadow .12s}
+.voteBtns button:hover{transform:rotate(-1.2deg) translateY(-2px);box-shadow:7px 7px 0 #000}
+.voteBtns button:active{transform:translate(4px,4px);box-shadow:1px 1px 0 #000}
+#voteRed{background:linear-gradient(160deg,rgba(255,59,92,.35),#1d1d2b)}
+#voteBlue{background:linear-gradient(160deg,rgba(59,130,246,.35),#1d1d2b)}
+.voteBtns button.selR{border-color:#000;box-shadow:5px 5px 0 #000,0 0 0 3px var(--pink),0 0 24px rgba(255,59,92,.7)}
+.voteBtns button.selB{border-color:#000;box-shadow:5px 5px 0 #000,0 0 0 3px var(--blue),0 0 24px rgba(59,130,246,.7)}
+input[type=range]{accent-color:var(--pink)}
+.winner{font-family:'Black Han Sans','Jua',sans-serif;font-size:34px;font-weight:400;background:linear-gradient(100deg,#ffe45e,#ff7a18,var(--pink),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(3px 3px 0 #111)}
+#toast{font-family:'Jua',sans-serif;background:linear-gradient(100deg,#ffe45e,#ff7a18);color:#111;border:3px solid #000;box-shadow:4px 4px 0 #000}
+code{border:2px solid #000;font-family:'Bungee',monospace}
+.small b{font-family:'Black Han Sans','Jua',sans-serif;font-weight:400;letter-spacing:1px;color:#ffe45e!important}
+@media (prefers-reduced-motion:reduce){.seg button,.btn,.voteBtns button{transition:none}.seg button:hover,.btn:hover,.voteBtns button:hover{transform:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<h1><span class="a">RAP</span> <span class="b">BATTLE</span></h1>
+<div class="titleWrap"><svg class="bolt l" viewBox="0 0 24 36" aria-hidden="true"><path d="M14 0 L2 20 L9 20 L6 36 L22 13 L14 13 Z"/></svg><h1>RAP BATTLE</h1><svg class="bolt r" viewBox="0 0 24 36" aria-hidden="true"><path d="M14 0 L2 20 L9 20 L6 36 L22 13 L14 13 Z"/></svg></div>
 <p class="tag">실시간 음성 프리스타일</p>
 
 <section id="scrHome">
@@ -74,11 +148,12 @@ code{background:#000;padding:2px 7px;border-radius:6px;color:var(--gold)}
 <button data-role="battler" class="on">🎤 배틀러</button>
 <button data-role="audience">👀 방청객</button>
 </div>
-<label style="margin-top:16px">채점 방식 (방 만들 때 적용)</label>
+<label style="margin-top:16px">채점 방식</label>
 <div class="seg" id="scoreSeg">
 <button data-score="ai" class="on">🤖 AI 채점</button>
 <button data-score="audience">👥 방청객 투표</button>
 </div>
+<button class="btn btn-gold" id="btnSolo">🎧 혼자 연습 (AI 채점)</button>
 <button class="btn btn-red" id="btnRandom">⚡ 랜덤 매칭 시작</button>
 <button class="btn btn-gold" id="btnCreate">방 만들고 링크 공유</button>
 <div class="row" style="margin-top:10px">
@@ -131,6 +206,31 @@ code{background:#000;padding:2px 7px;border-radius:6px;color:var(--gold)}
 <button class="btn btn-ghost danger" id="btnReport">🚨 신고·차단</button>
 </div>
 <button class="btn btn-ghost" id="btnLeave">나가기</button>
+</section>
+
+<section id="scrSolo" class="hidden">
+<div class="card">
+<div id="soloPhase">준비 중</div>
+<div id="soloTimer">--</div>
+<div id="soloBeat"></div>
+<p class="small" style="text-align:center;margin-top:10px">비트에 맞춰 30초 프리스타일! 끝나면 AI가 플로우·라임·어휘·에너지를 채점해요.</p>
+</div>
+<div class="card">
+<label>🎤 인식된 가사</label>
+<div id="soloTranscript">아직 인식된 가사가 없어요.</div>
+</div>
+<div class="card hidden" id="soloResult">
+<div id="soloScore">0</div>
+<p class="small" id="soloGrade" style="text-align:center;margin:8px 0 16px"></p>
+<div class="scoreRow"><span>플로우</span><span id="soloFlowTxt"></span></div><div class="scoreBar"><i id="soloFlowBar"></i></div>
+<div class="scoreRow"><span>라임</span><span id="soloRhymeTxt"></span></div><div class="scoreBar"><i id="soloRhymeBar"></i></div>
+<div class="scoreRow"><span>어휘</span><span id="soloVocabTxt"></span></div><div class="scoreBar"><i id="soloVocabBar"></i></div>
+<div class="scoreRow"><span>에너지</span><span id="soloEnergyTxt"></span></div><div class="scoreBar"><i id="soloEnergyBar"></i></div>
+<p class="small" id="soloDetail"></p>
+<button class="btn btn-gold" id="btnSoloRetry">🔁 같은 비트로 다시 하기</button>
+<button class="btn btn-red" id="btnSoloNewBeat">🎲 새 비트로 연습</button>
+</div>
+<button class="btn btn-ghost" id="btnSoloStop">그만하고 홈으로</button>
 </section>
 
 <section id="scrResult" class="hidden">
@@ -217,14 +317,14 @@ function stopBeat(){if(beatTimer){clearInterval(beatTimer);beatTimer=null;}}
 /* ============ AI SCORING (heuristic) ============ */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 let recog=null,transcript='',energySamples=[],analyser=null,energyTimer=null;
-function startAiCapture(stream){
+function startAiCapture(stream,transcriptId){
   transcript='';energySamples=[];
   try{audioCtx();const src=AC.createMediaStreamSource(stream);analyser=AC.createAnalyser();analyser.fftSize=512;src.connect(analyser);
     const buf=new Uint8Array(analyser.frequencyBinCount);
     energyTimer=setInterval(()=>{analyser.getByteTimeDomainData(buf);let s=0;for(let i=0;i<buf.length;i++){const v=(buf[i]-128)/128;s+=v*v;}energySamples.push(Math.sqrt(s/buf.length));},120);
   }catch(e){}
   if(SR){try{recog=new SR();recog.lang='ko-KR';recog.continuous=true;recog.interimResults=false;
-    recog.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal){transcript+=e.results[i][0].transcript.trim()+'\n';$('transcript').textContent=transcript;}}};
+    recog.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal){transcript+=e.results[i][0].transcript.trim()+'\n';$(transcriptId||'transcript').textContent=transcript;}}};
     recog.onerror=()=>{};recog.onend=()=>{if(recog&&recog._want)try{recog.start();}catch(e){}};
     recog._want=true;recog.start();}catch(e){recog=null;}}
 }
@@ -256,7 +356,7 @@ function rosterList(){return[myInfo(),...[...S.peers.values()].filter(p=>p.id!==
 function battlers(){return rosterList().filter(p=>p.role==='battler');}
 function audience(){return rosterList().filter(p=>p.role==='audience');}
 function setStatus(html){$('statusBox').innerHTML=html;}
-function show(id){['scrHome','scrRoom','scrResult'].forEach(x=>$(x).classList.toggle('hidden',x!==id));window.scrollTo(0,0);}
+function show(id){['scrHome','scrRoom','scrResult','scrSolo'].forEach(x=>$(x).classList.toggle('hidden',x!==id));window.scrollTo(0,0);}
 
 async function getMic(force){
   if(S.role!=='battler'&&!force)return null;
@@ -600,12 +700,61 @@ async function switchRole(){
   }
 }
 
+/* ============ SOLO PRACTICE (no peers, AI scoring) ============ */
+let soloBeatIdx=null;
+async function startSolo(beatIdx){
+  readNick();
+  const stream=await getMic(true); // force: solo works even if audience role selected
+  S.muted=false;stream.getAudioTracks().forEach(t=>t.enabled=true);
+  if(beatIdx==null||beatIdx===soloBeatIdx&&arguments[1]==='new'){
+    let next;do{next=Math.floor(Math.random()*BEATS.length);}while(BEATS.length>1&&next===soloBeatIdx);
+    soloBeatIdx=next;
+  }else soloBeatIdx=beatIdx;
+  show('scrSolo');
+  $('soloResult').classList.add('hidden');
+  $('soloTranscript').textContent='아직 인식된 가사가 없어요.';
+  $('soloBeat').textContent='🎧 '+BEATS[soloBeatIdx].name+' · '+BEATS[soloBeatIdx].bpm+' BPM';
+  const startAt=Date.now()+3500;
+  startBeat(soloBeatIdx,3.5);
+  clearInterval(S._soloTick);
+  let captured=false;
+  S._soloTick=setInterval(()=>{
+    const elapsed=(Date.now()-startAt)/1000;
+    if(elapsed<0){$('soloPhase').textContent='🎤 '+escapeHtml(S.nick)+', 곧 시작합니다…';$('soloTimer').textContent=Math.ceil(-elapsed);return;}
+    if(!captured){captured=true;startAiCapture(stream,'soloTranscript');}
+    if(elapsed>=TURN_SEC){finishSolo();return;}
+    $('soloPhase').textContent='🔥 프리스타일 중!';
+    $('soloTimer').textContent=Math.ceil(TURN_SEC-elapsed);
+  },200);
+}
+function finishSolo(){
+  clearInterval(S._soloTick);stopBeat();stopAiCapture();
+  $('soloPhase').textContent='✅ 연습 종료!';
+  $('soloTimer').textContent='0';
+  const sc=aiScore(TURN_SEC);
+  $('soloScore').textContent=sc.total;
+  $('soloGrade').textContent=sc.total>=80?'🏆 무대 체질이에요!':sc.total>=60?'🔥 꽤 뜨거웠어요':sc.total>=40?'🎤 감이 오고 있어요':'🌱 비트를 타는 연습부터 차근차근';
+  const setBar=(txt,bar,val,max)=>{$(txt).textContent=val+' / '+max;$(bar).style.width=Math.min(100,val/max*100)+'%';};
+  setBar('soloFlowTxt','soloFlowBar',sc.flow,40);
+  setBar('soloRhymeTxt','soloRhymeBar',sc.rhyme,30);
+  setBar('soloVocabTxt','soloVocabBar',sc.vocab,15);
+  setBar('soloEnergyTxt','soloEnergyBar',sc.energy,15);
+  $('soloDetail').textContent='인식된 줄 '+sc.lines+'줄 · 속도 약 '+sc.rate+' 음절/초'+(sc.hasSpeech?'':' · 음성 인식 미지원/무음이라 에너지 위주로 채점됐어요 (Chrome 권장)');
+  $('soloResult').classList.remove('hidden');
+  $('soloResult').scrollIntoView({behavior:'smooth'});
+}
+function stopSolo(){clearInterval(S._soloTick);stopBeat();stopAiCapture();show('scrHome');}
+
 /* ============ UI WIRING ============ */
 function segWire(id,attr,cb){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...$(id).children].forEach(x=>x.classList.toggle('on',x===b));cb(b.dataset[attr]);});}
 segWire('roleSeg','role',v=>S.role=v);
 segWire('scoreSeg','score',v=>S.scoreMode=v);
 function readNick(){S.nick=$('nick').value.trim()||('래퍼'+Math.floor(Math.random()*900+100));localStorage.setItem('rb_nick',S.nick);return S.nick;}
 $('nick').value=localStorage.getItem('rb_nick')||'';
+$('btnSolo').onclick=async()=>{try{await startSolo(null,'new');}catch(e){toast('마이크 권한이 필요해요.');show('scrHome');}};
+$('btnSoloRetry').onclick=async()=>{try{await startSolo(soloBeatIdx);}catch(e){toast('마이크 권한이 필요해요.');}};
+$('btnSoloNewBeat').onclick=async()=>{try{await startSolo(null,'new');}catch(e){toast('마이크 권한이 필요해요.');}};
+$('btnSoloStop').onclick=stopSolo;
 $('btnRandom').onclick=async()=>{readNick();try{await randomMatch();}catch(e){toast('매칭에 실패했어요. 네트워크를 확인해 주세요.');show('scrHome');}};
 $('btnCreate').onclick=async()=>{readNick();try{await createRoom();}catch(e){toast('방 만들기에 실패했어요.');show('scrHome');}};
 $('btnJoin').onclick=async()=>{readNick();const c=$('joinCode').value.trim();if(!c){toast('방 코드를 입력해 주세요');return;}try{await joinRoom(c);}catch(e){toast('입장에 실패했어요.');show('scrHome');}};
