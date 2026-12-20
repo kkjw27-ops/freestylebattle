@@ -63,7 +63,7 @@ code{background:#000;padding:2px 7px;border-radius:6px;color:var(--gold)}
 <body>
 <div class="wrap">
 <h1><span class="a">RAP</span> <span class="b">BATTLE</span></h1>
-<p class="tag">🎤 모르는 사람과 실시간 음성 프리스타일 · 얼굴 없이 보이스만</p>
+<p class="tag">실시간 음성 프리스타일</p>
 
 <section id="scrHome">
 <div class="card">
@@ -76,9 +76,8 @@ code{background:#000;padding:2px 7px;border-radius:6px;color:var(--gold)}
 </div>
 <label style="margin-top:16px">채점 방식 (방 만들 때 적용)</label>
 <div class="seg" id="scoreSeg">
-<button data-score="audience" class="on">👥 방청객 투표</button>
-<button data-score="ai">🤖 AI 채점</button>
-<button data-score="both">둘 다</button>
+<button data-score="ai" class="on">🤖 AI 채점</button>
+<button data-score="audience">👥 방청객 투표</button>
 </div>
 <button class="btn btn-red" id="btnRandom">⚡ 랜덤 매칭 시작</button>
 <button class="btn btn-gold" id="btnCreate">방 만들고 링크 공유</button>
@@ -126,6 +125,7 @@ code{background:#000;padding:2px 7px;border-radius:6px;color:var(--gold)}
 <p class="small" id="aiInfo"></p>
 </div>
 <div class="card"><label>참가자</label><div class="roster" id="roster"></div></div>
+<button class="btn btn-ghost" id="btnSwitchRole">👀 방청객으로 전환</button>
 <div class="row">
 <button class="btn btn-ghost" id="btnMute">🔇 내 마이크 끄기</button>
 <button class="btn btn-ghost danger" id="btnReport">🚨 신고·차단</button>
@@ -153,21 +153,65 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 
 /* ============ BEAT ENGINE (WebAudio procedural) ============ */
 const BEATS=[
- {name:'Boom Bap 클래식',bpm:90,kick:[0,7,10],snare:[4,12],hat:2,open:[14],bass:[0,-1,-1,0,-1,-1,3,-1,0,-1,-1,0,5,-1,3,-1],root:55},
- {name:'Trap 하드',bpm:142,kick:[0,10],snare:[8],hat:1,open:[],bass:[0,-1,-1,-1,-1,-1,-1,-1,0,-1,-1,3,-1,-1,-1,-1],root:49},
- {name:'Old School',bpm:96,kick:[0,6,10],snare:[4,12],hat:2,open:[],bass:[0,-1,0,-1,7,-1,5,-1,0,-1,0,-1,10,-1,7,-1],root:55},
- {name:'Drill 다크',bpm:140,kick:[0,7,10],snare:[8],hat:1,open:[],bass:[0,-1,-1,-1,-1,-1,1,-1,-1,-1,0,-1,-1,-1,-1,-1],root:46.25},
- {name:'West Coast 펑크',bpm:94,kick:[0,10],snare:[4,12],hat:2,open:[6,14],bass:[0,-1,-1,12,-1,-1,10,-1,0,-1,-1,7,-1,5,-1,3],root:65.4},
- {name:'Lo-fi 칠',bpm:82,kick:[0,7],snare:[4,12],hat:2,open:[],bass:[0,-1,-1,-1,4,-1,-1,-1,7,-1,-1,-1,4,-1,-1,-1],root:55}
+ {name:'Boom Bap 클래식',bpm:90,swing:.14,kick:[0,7,10],snare:[4,12],hatPat:[2,0,1,0,2,0,1,1,2,0,1,0,2,0,1,0],open:[14],bass:[0,-1,-1,0,-1,-1,3,-1,0,-1,-1,0,5,-1,3,-1],root:55,chord:[0,3,7,10],stab:[0,10],vinyl:0},
+ {name:'Boom Bap 재즈',bpm:86,swing:.18,kick:[0,6,10],snare:[4,12],hatPat:[2,0,1,0,2,1,0,1,2,0,1,0,2,0,1,1],open:[],bass:[0,-1,-1,-1,7,-1,-1,-1,5,-1,-1,3,-1,-1,2,-1],root:49,chord:[0,3,7,14],stab:[4,12],vinyl:.5},
+ {name:'Trap 하드',bpm:142,swing:0,kick:[0,10],snare:[8],hatPat:[2,1,2,1,2,1,3,1,2,1,2,1,2,3,1,1],open:[],bass:[0,-1,-1,-1,-1,-1,-1,-1,0,-1,-1,3,-1,-1,-1,-1],root:49,chord:[0,3,7],stab:[0],vinyl:0,roll:[14]},
+ {name:'Trap 멜로딕',bpm:135,swing:0,kick:[0,7,10],snare:[8],hatPat:[2,0,1,1,2,0,1,0,2,0,1,1,2,1,0,1],open:[12],bass:[0,-1,-1,-1,-1,-1,8,-1,10,-1,-1,-1,7,-1,-1,-1],root:55,chord:[0,4,7,11],stab:[0,8],vinyl:0},
+ {name:'Drill 다크',bpm:140,swing:.05,kick:[0,7,10],snare:[8],hatPat:[2,1,0,1,2,0,1,1,2,1,0,1,2,0,3,1],open:[],bass:[0,-1,-1,-1,-1,-1,1,-1,-1,-1,0,-1,-1,-1,-1,-1],root:46.25,chord:[0,3,6],stab:[0,7],vinyl:0,glide:1},
+ {name:'UK Drill',bpm:142,swing:.08,kick:[0,10,14],snare:[8],hatPat:[2,0,1,0,2,1,0,1,2,0,1,0,2,1,1,0],open:[],bass:[0,-1,-1,-1,-1,-1,-1,6,-1,-1,0,-1,-1,-1,1,-1],root:43.65,chord:[0,3,7,10],stab:[0],vinyl:0,glide:1},
+ {name:'West Coast 펑크',bpm:94,swing:.1,kick:[0,10],snare:[4,12],hatPat:[2,0,1,0,2,0,1,0,2,0,1,0,2,0,1,1],open:[6,14],bass:[0,-1,-1,12,-1,-1,10,-1,0,-1,-1,7,-1,5,-1,3],root:65.4,chord:[0,4,7,10],stab:[6,14],vinyl:0},
+ {name:'Old School 파티',bpm:98,swing:.12,kick:[0,6,10],snare:[4,12],hatPat:[2,0,1,0,2,0,1,1,2,0,1,0,2,0,1,0],open:[14],bass:[0,-1,0,-1,7,-1,5,-1,0,-1,0,-1,10,-1,7,-1],root:55,chord:[0,4,7],stab:[0,6,10],vinyl:0},
+ {name:'Lo-fi 칠',bpm:80,swing:.2,kick:[0,7],snare:[4,12],hatPat:[1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0],open:[],bass:[0,-1,-1,-1,4,-1,-1,-1,7,-1,-1,-1,4,-1,-1,-1],root:55,chord:[0,3,7,10,14],stab:[0,8],vinyl:1},
+ {name:'East Coast 하드코어',bpm:92,swing:.1,kick:[0,3,10],snare:[4,12],hatPat:[2,0,1,1,2,0,1,0,2,0,1,1,2,0,1,0],open:[],bass:[0,-1,-1,0,-1,-1,-1,-1,0,-1,1,-1,0,-1,-1,-1],root:49,chord:[0,1,7],stab:[0,10],vinyl:.3},
+ {name:'Southern 바운스',bpm:88,swing:.16,kick:[0,6,8,14],snare:[4,12],hatPat:[2,1,1,0,2,1,1,0,2,1,1,0,2,1,1,1],open:[10],bass:[0,-1,-1,-1,0,-1,3,-1,5,-1,-1,-1,3,-1,0,-1],root:49,chord:[0,3,7,10],stab:[4,12],vinyl:0},
+ {name:'Phonk 드리프트',bpm:130,swing:0,kick:[0,6,10],snare:[8],hatPat:[2,1,2,1,2,1,2,3,2,1,2,1,2,1,3,1],open:[],bass:[0,-1,-1,0,-1,-1,0,-1,0,-1,-1,1,-1,-1,0,-1],root:41.2,chord:[0,3,7],stab:[0,6],vinyl:.7,roll:[15]}
 ];
-let AC=null,beatTimer=null,beatStep=0,nextStepTime=0,curBeat=null,noiseBuf=null;
-function audioCtx(){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();noiseBuf=AC.createBuffer(1,AC.sampleRate*0.5,AC.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;}if(AC.state==='suspended')AC.resume();return AC;}
-function kick(t){const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+0.12);g.gain.setValueAtTime(0.9,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.25);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+0.3);}
-function snare(t){const s=AC.createBufferSource();s.buffer=noiseBuf;const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=1800;const g=AC.createGain();g.gain.setValueAtTime(0.55,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.16);s.connect(f).connect(g).connect(AC.destination);s.start(t);s.stop(t+0.2);}
-function hat(t,open,vol){const s=AC.createBufferSource();s.buffer=noiseBuf;const f=AC.createBiquadFilter();f.type='highpass';f.frequency.value=7500;const g=AC.createGain();const dur=open?0.3:0.05;g.gain.setValueAtTime(vol||0.18,t);g.gain.exponentialRampToValueAtTime(0.001,t+dur);s.connect(f).connect(g).connect(AC.destination);s.start(t);s.stop(t+dur+0.05);}
-function bass(t,semi){const o=AC.createOscillator(),g=AC.createGain(),f=AC.createBiquadFilter();o.type='sine';o.frequency.value=curBeat.root*Math.pow(2,semi/12);f.type='lowpass';f.frequency.value=300;g.gain.setValueAtTime(0.5,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.32);o.connect(f).connect(g).connect(AC.destination);o.start(t);o.stop(t+0.35);}
-function scheduleStep(step,t){const b=curBeat;if(b.kick.includes(step))kick(t);if(b.snare.includes(step))snare(t);if(step%b.hat===0)hat(t,false,step%4===0?0.2:0.12);if(b.open.includes(step))hat(t,true,0.22);const bs=b.bass[step];if(bs>=0)bass(t,bs);}
-function startBeat(beatIdx,delaySec){audioCtx();stopBeat();curBeat=BEATS[beatIdx];beatStep=0;nextStepTime=AC.currentTime+(delaySec||0);const spb=60/curBeat.bpm/4;beatTimer=setInterval(()=>{while(nextStepTime<AC.currentTime+0.15){scheduleStep(beatStep,nextStepTime);nextStepTime+=spb;beatStep=(beatStep+1)%16;}},40);}
+let AC=null,beatTimer=null,beatStep=0,nextStepTime=0,curBeat=null,noiseBuf=null,master=null,barCount=0;
+function audioCtx(){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();noiseBuf=AC.createBuffer(1,AC.sampleRate*0.5,AC.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  master=AC.createGain();master.gain.value=0.9;const comp=AC.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=6;master.connect(comp).connect(AC.destination);}
+  if(AC.state==='suspended')AC.resume();return AC;}
+function kick(t){ // layered: click + pitch-drop body + sub tail
+  const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(160,t);o.frequency.exponentialRampToValueAtTime(42,t+0.13);
+  g.gain.setValueAtTime(1.0,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.32);o.connect(g).connect(master);o.start(t);o.stop(t+0.35);
+  const s=AC.createBufferSource();s.buffer=noiseBuf;const f=AC.createBiquadFilter();f.type='highpass';f.frequency.value=2500;
+  const g2=AC.createGain();g2.gain.setValueAtTime(0.25,t);g2.gain.exponentialRampToValueAtTime(0.001,t+0.02);s.connect(f).connect(g2).connect(master);s.start(t);s.stop(t+0.03);}
+function snare(t){ // noise snap + 190Hz body
+  const s=AC.createBufferSource();s.buffer=noiseBuf;const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=1900;f.Q.value=0.8;
+  const g=AC.createGain();g.gain.setValueAtTime(0.6,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.17);s.connect(f).connect(g).connect(master);s.start(t);s.stop(t+0.2);
+  const o=AC.createOscillator(),g2=AC.createGain();o.type='triangle';o.frequency.setValueAtTime(195,t);o.frequency.exponentialRampToValueAtTime(120,t+0.08);
+  g2.gain.setValueAtTime(0.35,t);g2.gain.exponentialRampToValueAtTime(0.001,t+0.1);o.connect(g2).connect(master);o.start(t);o.stop(t+0.12);}
+function hat(t,open,vol){const s=AC.createBufferSource();s.buffer=noiseBuf;const f=AC.createBiquadFilter();f.type='highpass';f.frequency.value=7800;
+  const g=AC.createGain();const dur=open?0.35:0.045;g.gain.setValueAtTime(vol||0.16,t);g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+  s.connect(f).connect(g).connect(master);s.start(t);s.stop(t+dur+0.05);}
+function bass808(t,semi,glide){const o=AC.createOscillator(),g=AC.createGain(),f=AC.createBiquadFilter();
+  const target=curBeat.root*Math.pow(2,semi/12);o.type='sine';
+  if(glide){o.frequency.setValueAtTime(target*0.75,t);o.frequency.exponentialRampToValueAtTime(target,t+0.09);}else o.frequency.value=target;
+  const o2=AC.createOscillator(),g2=AC.createGain();o2.type='triangle';o2.frequency.value=target*2;g2.gain.setValueAtTime(0.08,t);g2.gain.exponentialRampToValueAtTime(0.001,t+0.2);
+  f.type='lowpass';f.frequency.value=340;g.gain.setValueAtTime(0.55,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.45);
+  o.connect(f).connect(g).connect(master);o2.connect(g2).connect(master);o.start(t);o.stop(t+0.5);o2.start(t);o2.stop(t+0.25);}
+function stab(t){ // sample-like chord stab, root moves per bar (i - VI - III - VII-ish)
+  const prog=[0,-4,3,-2];const shift=prog[barCount%4];
+  curBeat.chord.forEach(semi=>{const o=AC.createOscillator(),g=AC.createGain(),f=AC.createBiquadFilter();
+    o.type='sawtooth';o.frequency.value=curBeat.root*4*Math.pow(2,(semi+shift)/12);
+    f.type='lowpass';f.frequency.setValueAtTime(2600,t);f.frequency.exponentialRampToValueAtTime(700,t+0.28);
+    g.gain.setValueAtTime(0.045,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.32);
+    o.connect(f).connect(g).connect(master);o.start(t);o.stop(t+0.35);});}
+function vinylCrackle(t){if(Math.random()<0.5)return;const s=AC.createBufferSource();s.buffer=noiseBuf;
+  const f=AC.createBiquadFilter();f.type='highpass';f.frequency.value=4000;const g=AC.createGain();
+  g.gain.setValueAtTime(0.03*curBeat.vinyl,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.015);
+  s.connect(f).connect(g).connect(master);s.start(t,Math.random()*0.4);s.stop(t+0.02);}
+function scheduleStep(step,t){const b=curBeat;const spb=60/b.bpm/4;
+  if(step%2===1)t+=spb*(b.swing||0); // swing on off-16ths
+  if(b.kick.includes(step))kick(t);
+  if(b.snare.includes(step))snare(t);
+  const hv=b.hatPat[step];if(hv)hat(t,false,hv===3?0.24:hv===2?0.17:0.1);
+  if(b.roll&&b.roll.includes(step)){for(let i=1;i<=3;i++)hat(t+spb*i/4,false,0.08+i*0.04);} // trap hat roll
+  if(b.open.includes(step))hat(t,true,0.2);
+  const bs=b.bass[step];if(bs>=0)bass808(t,bs,b.glide);
+  if(b.stab&&b.stab.includes(step))stab(t);
+  if(b.vinyl)vinylCrackle(t);
+  if(step===15)barCount++;}
+function startBeat(beatIdx,delaySec){audioCtx();stopBeat();curBeat=BEATS[beatIdx];beatStep=0;barCount=0;nextStepTime=AC.currentTime+(delaySec||0);const spb=60/curBeat.bpm/4;beatTimer=setInterval(()=>{while(nextStepTime<AC.currentTime+0.15){scheduleStep(beatStep,nextStepTime);nextStepTime+=spb;beatStep=(beatStep+1)%16;}},40);}
 function stopBeat(){if(beatTimer){clearInterval(beatTimer);beatTimer=null;}}
 
 /* ============ AI SCORING (heuristic) ============ */
@@ -203,19 +247,19 @@ function aiScore(seconds){
 }
 
 /* ============ STATE & NETWORKING (PeerJS cloud broker, WebRTC audio mesh) ============ */
-const S={nick:'',role:'battler',scoreMode:'audience',peer:null,myId:null,isHost:false,roomId:null,
+const S={nick:'',role:'battler',seq:999,scoreMode:'ai',peer:null,myId:null,isHost:false,roomId:null,
   conns:new Map(),calls:new Map(),peers:new Map(),localStream:null,muted:false,
   battle:null,myVote:null,blocked:new Set(JSON.parse(localStorage.getItem('rb_blocked')||'[]'))};
 const TURN_SEC=30,ROUNDS=2,MAX_AUD=10;
-function myInfo(){return{id:S.myId,nick:S.nick,role:S.role};}
-function rosterList(){return[myInfo(),...[...S.peers.values()].filter(p=>p.id!==S.myId)];}
+function myInfo(){return{id:S.myId,nick:S.nick,role:S.role,seq:S.seq,host:S.isHost};}
+function rosterList(){return[myInfo(),...[...S.peers.values()].filter(p=>p.id!==S.myId)].sort((a,b)=>(a.seq??999)-(b.seq??999));}
 function battlers(){return rosterList().filter(p=>p.role==='battler');}
 function audience(){return rosterList().filter(p=>p.role==='audience');}
 function setStatus(html){$('statusBox').innerHTML=html;}
 function show(id){['scrHome','scrRoom','scrResult'].forEach(x=>$(x).classList.toggle('hidden',x!==id));window.scrollTo(0,0);}
 
-async function getMic(){
-  if(S.role!=='battler')return null;
+async function getMic(force){
+  if(S.role!=='battler'&&!force)return null;
   if(S.localStream)return S.localStream;
   try{S.localStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true},video:false});}
   catch(e){toast('마이크 권한이 필요해요. 브라우저 설정에서 허용해 주세요.');throw e;}
@@ -274,24 +318,48 @@ function dropPeer(peerId){
   if(S.isHost)broadcastRoster();
   renderRoom();
 }
-function broadcastRoster(){broadcast({t:'roster',peers:rosterList(),scoreMode:S.scoreMode});}
+function broadcastRoster(){broadcast({t:'roster',peers:rosterList(),scoreMode:S.scoreMode,battle:S.battle});}
 
 function handleMsg(from,msg){
   if(!msg||!msg.t)return;
   if(msg.t==='hello'){
     if(S.blocked.has(from)){sendTo(from,{t:'blocked'});dropPeer(from);return;}
-    if(S.isHost&&msg.info.role==='audience'&&audience().length>=MAX_AUD){sendTo(from,{t:'full'});setTimeout(()=>dropPeer(from),300);return;}
-    S.peers.set(from,msg.info);
+    const info={...msg.info};
+    if(S.isHost){
+      // host is authoritative for slot assignment: first two battlers = RED/BLUE
+      if(info.role==='battler'&&battlers().length>=2)info.role='audience';
+      if(info.role==='audience'&&audience().length>=MAX_AUD){sendTo(from,{t:'full'});setTimeout(()=>dropPeer(from),300);return;}
+      const prev=S.peers.get(from);info.seq=prev&&typeof prev.seq==='number'?prev.seq:1+Math.max(0,S.seq||0,...[...S.peers.values()].map(p=>p.seq||0));if(prev)info.role=prev.role;
+    }
+    S.peers.set(from,info);
     // mesh: connect to everyone the host knows about
     if(S.isHost)broadcastRoster();
     renderRoom();
   }
   else if(msg.t==='roster'){
-    (msg.peers||[]).forEach(p=>{if(p.id!==S.myId){S.peers.set(p.id,p);connectTo(p.id);}});
+    (msg.peers||[]).forEach(p=>{
+      if(p.id===S.myId){ // host assigned my slot/role
+        if(typeof p.seq==='number')S.seq=p.seq;
+        if(p.role&&p.role!==S.role){S.role=p.role;applyMyRole();toast(S.role==='audience'?'방청객 모드예요 👀':'배틀러로 참가해요 🎤');}
+      }else{S.peers.set(p.id,p);connectTo(p.id);}
+    });
     if(msg.scoreMode)S.scoreMode=msg.scoreMode;
     if(msg.battle&&!S.battle)applyBattle(msg.battle,true);
     renderRoom();
   }
+  else if(msg.t==='role'){
+    if(!S.isHost)return;
+    const target=msg.role,info=S.peers.get(from);
+    if(!info||(target!=='battler'&&target!=='audience')||info.role===target)return;
+    if(S.battle){sendTo(from,{t:'roleDenied',reason:'배틀 중에는 역할을 바꿀 수 없어요'});return;}
+    if(target==='battler'&&battlers().length>=2){sendTo(from,{t:'roleDenied',reason:'배틀러 자리가 이미 찼어요'});return;}
+    if(target==='audience'&&audience().length>=MAX_AUD){sendTo(from,{t:'roleDenied',reason:'방청객이 가득 찼어요 (최대 10명)'});return;}
+    info.role=target;
+    if(target==='battler')info.seq=1+Math.max(0,...[...S.peers.values()].map(x=>x.seq||0),S.seq||0); // newcomer takes BLUE
+    S.peers.set(from,info);
+    broadcastRoster();renderRoom();
+  }
+  else if(msg.t==='roleDenied'){toast(msg.reason||'역할을 바꿀 수 없어요');}
   else if(msg.t==='busy'){toast('상대가 이미 배틀 중이에요. 다시 매칭합니다…');leaveRoom(true);setTimeout(()=>randomMatch(),600);}
   else if(msg.t==='full'){toast('방청객이 가득 찼어요 (최대 10명)');leaveRoom();}
   else if(msg.t==='blocked'){toast('연결이 차단됐어요');leaveRoom();}
@@ -340,13 +408,13 @@ function enterRoomUI(){
     $('shareLink').value=link;
     $('roomCodeTxt').innerHTML='방 코드 <code>'+roomCodeFromId(S.roomCode||S.roomId)+'</code> · 링크를 공유하면 방청객/상대가 바로 들어와요';
   }
-  $('aiCard').classList.toggle('hidden',!(S.scoreMode==='ai'||S.scoreMode==='both'));
+  $('aiCard').classList.toggle('hidden',!(S.scoreMode==='ai'));
   renderRoom();
 }
 async function createRoom(){
   await getMic();
   const code=Math.random().toString(36).slice(2,8).toUpperCase();
-  S.isHost=true;S.roomId='rapbattle-room-'+code.toLowerCase();
+  S.isHost=true;S.seq=0;S.roomId='rapbattle-room-'+code.toLowerCase();
   wirePeer(await newPeer(S.roomId));
   enterRoomUI();
   setStatus('방이 열렸어요. 링크를 공유하거나 상대를 기다리세요 🎤');
@@ -369,7 +437,7 @@ async function randomMatch(){
     const lobbyId='rapbattle-lobby-'+slot;
     try{
       const p=await newPeer(lobbyId);
-      S.isHost=true;S.roomId=lobbyId;wirePeer(p);enterRoomUI();
+      S.isHost=true;S.seq=0;S.roomId=lobbyId;wirePeer(p);enterRoomUI();
       setStatus('<span class="spin"></span>상대를 기다리는 중… (다른 사람이 랜덤 매칭을 누르면 연결돼요)');
       return;
     }catch(e){
@@ -391,7 +459,7 @@ function leaveRoom(silent){
   S.conns.forEach(c=>{try{c.close();}catch(e){}});
   S.calls.forEach(c=>{try{c.close();}catch(e){}});
   if(S.peer){try{S.peer.destroy();}catch(e){}}
-  S.peer=null;S.conns.clear();S.calls.clear();S.peers.clear();S.battle=null;S.isHost=false;S.roomId=null;
+  S.peer=null;S.conns.clear();S.calls.clear();S.peers.clear();S.battle=null;S.isHost=false;S.roomId=null;S.seq=999;
   if(!silent)show('scrHome');
 }
 
@@ -409,7 +477,8 @@ function renderRoom(){
   $('nickBlue').textContent=blue?blue.nick:'대기 중';
   $('roster').innerHTML=rosterList().map(p=>'<span class="chip'+(p.role==='audience'?' aud':'')+'">'+(p.role==='audience'?'👀 ':'🎤 ')+escapeHtml(p.nick)+(p.id===S.myId?' (나)':'')+'</span>').join('');
   if(!S.battle)setStatus(bs.length>=2?'배틀러 2명 준비 완료 🔥 방청객 '+aud.length+'/'+MAX_AUD:'배틀러 대기 중 ('+bs.length+'/2) · 방청객 '+aud.length+'/'+MAX_AUD);
-  $('voteCard').classList.toggle('hidden',!(S.role==='audience'&&(S.scoreMode==='audience'||S.scoreMode==='both')));
+  $('voteCard').classList.toggle('hidden',!(S.role==='audience'&&(S.scoreMode==='audience')));
+  $('btnSwitchRole').textContent=S.role==='battler'?'👀 방청객으로 전환':'🎤 배틀러로 전환';
   maybeShowStart();
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -428,7 +497,7 @@ function applyBattle(battle,late){
   $('nickRed').textContent=battle.redNick;$('nickBlue').textContent=battle.blueNick;
   $('scoreRed').textContent='-';$('scoreBlue').textContent='-';
   $('beatInfo').textContent='🎧 '+BEATS[battle.beat].name+' · '+BEATS[battle.beat].bpm+' BPM';
-  $('aiCard').classList.toggle('hidden',!(battle.scoreMode==='ai'||battle.scoreMode==='both'));
+  $('aiCard').classList.toggle('hidden',!(battle.scoreMode==='ai'));
   show('scrRoom');$('btnStart').classList.add('hidden');
   const delay=Math.max(0,(battle.startAt-Date.now())/1000);
   startBeat(battle.beat,delay);
@@ -452,7 +521,7 @@ function applyBattle(battle,late){
       $('phase').textContent='라운드 '+round+' · '+turnNick+'의 차례 🔥';
       $('timer').textContent=Math.ceil(TURN_SEC-inTurn);
       setMicEnabled(S.myId===turnId);
-      if(S.myId===turnId&&aiStartedFor!==turnIdx&&(battle.scoreMode==='ai'||battle.scoreMode==='both')){
+      if(S.myId===turnId&&aiStartedFor!==turnIdx&&(battle.scoreMode==='ai')){
         aiStartedFor=turnIdx;startAiCapture(S.localStream);
       }
     }else{
@@ -502,6 +571,35 @@ function showResult(r){
   show('scrResult');
 }
 
+/* ============ ROLE SWITCHING (host authoritative) ============ */
+async function applyMyRole(){
+  if(S.role==='audience'){setMicEnabled(false);renderRoom();return;}
+  const hadStream=!!S.localStream;
+  try{await getMic(true);}catch(e){renderRoom();return;}
+  setMicEnabled(!S.battle);
+  if(!hadStream){ // first time sending audio: renegotiate calls so peers hear me
+    [...S.calls.entries()].forEach(([id,c])=>{try{c.close();}catch(e){}S.calls.delete(id);});
+    [...S.conns.keys()].forEach(id=>setTimeout(()=>callPeer(id),150));
+  }
+  renderRoom();
+}
+async function switchRole(){
+  if(S.battle){toast('배틀 중에는 역할을 바꿀 수 없어요');return;}
+  const target=S.role==='battler'?'audience':'battler';
+  if(target==='battler'&&battlers().length>=2){toast('배틀러 자리가 이미 찼어요');return;}
+  if(target==='audience'&&audience().length>=MAX_AUD){toast('방청객이 가득 찼어요 (최대 10명)');return;}
+  if(target==='battler'){try{await getMic(true);}catch(e){return;}} // mic permission before asking host
+  if(S.isHost){
+    S.role=target;
+    if(target==='battler')S.seq=1+Math.max(0,...[...S.peers.values()].map(x=>x.seq||0)); // newcomer takes BLUE
+    await applyMyRole();
+    broadcastRoster();renderRoom();
+    toast(target==='audience'?'방청객 모드예요 👀':'배틀러로 참가해요 🎤');
+  }else{
+    sendTo(hostId(),{t:'role',role:target}); // host validates, assigns slot, broadcasts roster
+  }
+}
+
 /* ============ UI WIRING ============ */
 function segWire(id,attr,cb){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...$(id).children].forEach(x=>x.classList.toggle('on',x===b));cb(b.dataset[attr]);});}
 segWire('roleSeg','role',v=>S.role=v);
@@ -534,6 +632,7 @@ $('btnReport').onclick=()=>{
     leaveRoom();
   }
 };
+$('btnSwitchRole').onclick=switchRole;
 $('btnLeave').onclick=()=>leaveRoom();
 $('btnRematch').onclick=()=>{show('scrRoom');broadcast({t:'rematch'});renderRoom();maybeShowStart();};
 $('btnAgain').onclick=async()=>{leaveRoom(true);try{await randomMatch();}catch(e){show('scrHome');}};
@@ -545,9 +644,9 @@ $('btnHome').onclick=()=>leaveRoom();
   const room=q.get('room');
   if(room){
     $('joinCode').value=room.toUpperCase();
-    S.role='audience';
-    [...$('roleSeg').children].forEach(b=>b.classList.toggle('on',b.dataset.role==='audience'));
-    toast('초대 링크로 들어왔어요. 닉네임을 정하고 입장 버튼을 누르세요 👀');
+    S.role='battler'; // link guest takes BLUE if free; host demotes to audience if full. Pick 방청객 above to just watch.
+    [...$('roleSeg').children].forEach(b=>b.classList.toggle('on',b.dataset.role==='battler'));
+    toast('초대 링크로 들어왔어요. 닉네임을 정하고 입장하면 배틀러(BLUE)로 참가해요 🎤');
   }
 })();
 </script>
