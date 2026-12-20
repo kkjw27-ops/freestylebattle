@@ -132,46 +132,120 @@ input[type=range]{accent-color:var(--pink)}
 code{border:2px solid #000;font-family:'Bungee',monospace}
 .small b{font-family:'Black Han Sans','Jua',sans-serif;font-weight:400;letter-spacing:1px;color:#ffe45e!important}
 @media (prefers-reduced-motion:reduce){.seg button,.btn,.voteBtns button{transition:none}.seg button:hover,.btn:hover,.voteBtns button:hover{transform:none}}
+
+/* ===== POSTER / ZINE HOME (asymmetric, anti card-stack) ===== */
+body{background:#0a0a0f;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(640px 340px at 15% -5%,rgba(245,197,24,.16),transparent),radial-gradient(520px 300px at 90% 110%,rgba(181,55,242,.10),transparent),#0a0a0f}
+body::after{content:"";position:fixed;inset:0;z-index:-1;opacity:.10;background-image:radial-gradient(#fff 1px,transparent 1.4px);background-size:22px 22px;pointer-events:none}
+.wrap{max-width:760px;padding:0 14px 56px}
+.titleWrap{text-align:left;margin:26px 0 0 2%;transform:rotate(-3deg);display:flex;align-items:center;flex-wrap:nowrap}
+.titleWrap .bolt{flex:0 0 auto}
+h1{font-size:clamp(38px,12vw,84px);line-height:.88;white-space:nowrap}
+.tag{display:inline-block;margin:10px 0 0 4%;padding:6px 14px;background:#ffe45e;color:#111;border:3px solid #000;box-shadow:5px 5px 0 #000;transform:rotate(1.5deg);text-shadow:none}
+.ticker{margin:22px -14px 0;background:#111;border-top:3px solid #ffe45e;border-bottom:3px solid #ffe45e;overflow:hidden;transform:rotate(-1.2deg) scale(1.03)}
+.ticker div{display:inline-block;white-space:nowrap;padding:7px 0;font-family:'Black Han Sans',sans-serif;letter-spacing:2px;color:#ffe45e;animation:tick 18s linear infinite}
+@keyframes tick{to{transform:translateX(-50%)}}
+.poster{position:relative;margin-top:26px;padding-left:34px}
+.vstrip{position:absolute;left:0;top:6px;bottom:6px;width:26px;background:#ffe45e;border:3px solid #000;box-shadow:4px 4px 0 #000;color:#111;font-family:'Bungee',sans-serif;font-size:12px;letter-spacing:3px;writing-mode:vertical-rl;display:flex;align-items:center;justify-content:center;transform:rotate(.6deg)}
+.boombox{display:flex;align-items:center;gap:10px;margin:0 0 4px 38%;transform:rotate(2deg)}
+.speaker{width:54px;height:54px;border-radius:50%;border:4px solid #000;background:radial-gradient(circle,#ffe45e 0 18%,#222 19% 38%,#555 39% 55%,#15151f 56%);box-shadow:4px 4px 0 #000;animation:pump .5s ease-in-out infinite alternate}
+.speaker.sm{width:36px;height:36px;animation-delay:.25s}
+@keyframes pump{from{transform:scale(1)}to{transform:scale(1.08)}}
+.cassette{flex:1;height:34px;border:3px solid #000;border-radius:8px;background:linear-gradient(90deg,#ff3b5c,#b537f2,#3b82f6);box-shadow:4px 4px 0 #000;display:flex;align-items:center;justify-content:space-around}
+.cassette i{width:16px;height:16px;border-radius:50%;background:#111;border:3px dashed #ffe45e;animation:spinReel 2.4s linear infinite}
+@keyframes spinReel{to{transform:rotate(360deg)}}
+.tagInput{margin:14px 6% 0 0;transform:rotate(-1.4deg)}
+.tagInput label{font-size:20px}
+#nick{font-family:'Black Han Sans','Jua',sans-serif;font-size:26px;letter-spacing:2px;text-align:center;padding:18px 12px;background:repeating-linear-gradient(-45deg,#14141f 0 14px,#191927 14px 28px);border:3px dashed #ffe45e;border-radius:6px;box-shadow:7px 7px 0 #000}
+#nick::placeholder{color:#8a87a0}
+.pickRow{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.pick{transform:rotate(-1deg)}
+.pick.alt{transform:rotate(1.4deg) translateY(16px)}
+.pick label{text-align:center}
+.seg.vinyls{justify-content:center;gap:12px}
+.seg.vinyls button{flex:0 0 auto;width:104px;height:104px;border-radius:50%;padding:10px;font-size:15px;line-height:1.25;background:radial-gradient(circle,#ffe45e 0 13%,#111 14% 20%,#2a2a3d 21% 34%,#101018 35% 52%,#2a2a3d 53% 66%,#101018 67%);color:#cfccdd;position:relative}
+.seg.vinyls button.on{background:radial-gradient(circle,#111 0 13%,#ffe45e 14% 22%,#ff7a18 23% 40%,#ff3b5c 41% 62%,#b537f2 63%);color:#fff;text-shadow:2px 2px 0 #111;animation:vinylPulse 1.6s ease-in-out infinite}
+@keyframes vinylPulse{0%,100%{transform:scale(1) rotate(-2deg)}50%{transform:scale(1.06) rotate(2deg)}}
+.bigBattle{display:flex;justify-content:center;margin:34px 0 6px}
+#btnRandom{position:relative;width:210px;height:210px;border-radius:50%;margin:0;padding:0;background:#0b0b10;box-shadow:8px 8px 0 #000,0 0 0 3px #26263a,0 0 40px rgba(245,197,24,.28);animation:breathe 2.4s ease-in-out infinite;overflow:visible}
+#btnRandom .disc{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 210deg,transparent 0deg,rgba(255,255,255,.14) 28deg,transparent 62deg,transparent 180deg,rgba(255,255,255,.10) 208deg,transparent 242deg),repeating-radial-gradient(circle,#0c0c12 0 2px,#1e1e2c 2px 4px,#101018 4px 6px);box-shadow:inset 0 0 0 2px #000,inset 0 0 26px rgba(0,0,0,.9);animation:discSpin 9s linear infinite}
+#btnRandom:hover .disc,#btnRandom:active .disc{animation-duration:2.2s}
+@keyframes discSpin{to{transform:rotate(360deg)}}
+#btnRandom .vlabel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:118px;height:118px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe45e,#ff7a18 48%,#ff3b5c 78%,#b537f2);border:3px solid #000;box-shadow:0 0 0 2px rgba(255,228,94,.55),inset 0 0 14px rgba(0,0,0,.28);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:#111;font-size:21px;line-height:1.18;text-shadow:0 1px 0 rgba(255,255,255,.45);z-index:2}
+#btnRandom .vlabel .hole{width:13px;height:13px;border-radius:50%;background:#0a0a0f;border:2px solid rgba(255,255,255,.85);margin:1px 0}
+#btnRandom:hover{transform:scale(1.05)}
+.bigBattle{position:relative}
+.bigBattle::before{content:"";position:absolute;left:calc(50% + 92px);top:-16px;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle,#3a3a52 0 34%,#14141f 35% 70%,#000 71%);border:3px solid #000;box-shadow:3px 3px 0 #000;z-index:3;pointer-events:none}
+.bigBattle::after{content:"";position:absolute;left:calc(50% + 66px);top:8px;width:9px;height:104px;border-radius:6px;background:linear-gradient(90deg,#55556e,#c9c9dc 45%,#55556e);border:2px solid #000;transform:rotate(26deg);transform-origin:top center;z-index:3;pointer-events:none}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+.sideBtns{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;align-items:start;margin-top:18px}
+#btnSolo{margin:0;transform:rotate(-1.6deg);border-radius:8px}
+#btnCreate{margin:14px 0 0;transform:rotate(1.8deg);clip-path:polygon(0 6%,4% 0,96% 3%,100% 12%,98% 92%,92% 100%,5% 97%,0 88%)}
+.ticket{margin-top:26px;display:flex;align-items:stretch;transform:rotate(-.8deg);filter:drop-shadow(6px 6px 0 #000)}
+.ticket input{border-radius:12px 0 0 12px!important;border-right:3px dashed #ffe45e!important;box-shadow:none!important;text-transform:uppercase;font-family:'Bungee',monospace;letter-spacing:3px}
+.ticket .btn{margin:0!important;border-radius:0 12px 12px 0;flex:0 0 104px}
+.warnSticker{margin:24px 12% 0 2%;padding:12px 14px;background:#fff;color:#111;border:3px solid #000;box-shadow:6px 6px 0 #000;transform:rotate(1.2deg);font-size:12px;line-height:1.6;font-weight:700}
+.howto{margin:28px 0 0 8%;padding:20px 18px;background:#ffe45e;color:#111;transform:rotate(-1.6deg);clip-path:polygon(0 3%,6% 0,94% 2%,100% 8%,98% 94%,90% 100%,4% 98%,0 90%);font-size:14px;line-height:1.75;font-weight:700}
+.howto b{font-family:'Black Han Sans',sans-serif;font-size:19px;color:#111!important;letter-spacing:1px}
+@media(max-width:560px){.pickRow{grid-template-columns:1fr 1fr;gap:6px}.seg.vinyls button{width:82px;height:82px;font-size:13px}.boombox{margin-left:16%}.sideBtns{grid-template-columns:1fr}.poster{padding-left:30px}}
+@media(prefers-reduced-motion:reduce){.ticker div,.speaker,.cassette i,.seg.vinyls button.on,#btnRandom,#btnRandom .disc{animation:none}}
+.langRow{display:flex;justify-content:flex-end;margin:10px 6% 0 0}
+#btnLang{padding:9px 14px;border:3px solid #000;border-radius:99px;background:linear-gradient(100deg,#ffe45e,#ff7a18 45%,#b537f2);color:#111;font-family:'Bungee','Black Han Sans',sans-serif;font-size:14px;cursor:pointer;box-shadow:4px 4px 0 #000;transform:rotate(2deg)}
+#btnLang:hover{transform:rotate(-2deg) translateY(-1px)}
+#btnLang:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #000}
 </style>
 </head>
 <body>
 <div class="wrap">
 <div class="titleWrap"><svg class="bolt l" viewBox="0 0 24 36" aria-hidden="true"><path d="M14 0 L2 20 L9 20 L6 36 L22 13 L14 13 Z"/></svg><h1>RAP BATTLE</h1><svg class="bolt r" viewBox="0 0 24 36" aria-hidden="true"><path d="M14 0 L2 20 L9 20 L6 36 L22 13 L14 13 Z"/></svg></div>
-<p class="tag">실시간 음성 프리스타일</p>
+<p class="tag" data-i18n="tagline">실시간 음성 프리스타일</p>
 
 <section id="scrHome">
-<div class="card">
-<label>닉네임</label>
-<input type="text" id="nick" maxlength="12" placeholder="예: 붐뱁킬러">
-<label style="margin-top:16px">참여 방식</label>
-<div class="seg" id="roleSeg">
-<button data-role="battler" class="on">🎤 배틀러</button>
-<button data-role="audience">👀 방청객</button>
+<div class="ticker" aria-hidden="true"><div>RAP BATTLE 1.0 ⚡ NO CAP ⚡ MIC CHECK ⚡ KEEP IT REAL ⚡ DROP THE BEAT ⚡ FREESTYLE OR DIE ⚡ RESPECT THE MIC ⚡ RAP BATTLE 1.0 ⚡ NO CAP ⚡ MIC CHECK ⚡ KEEP IT REAL ⚡ DROP THE BEAT ⚡ FREESTYLE OR DIE ⚡ RESPECT THE MIC ⚡ &nbsp;</div></div>
+<div class="poster">
+<div class="vstrip" aria-hidden="true">FREESTYLE • LIVE • MIC ON •</div>
+<div class="boombox" aria-hidden="true"><div class="speaker"></div><div class="cassette"><i></i><i></i></div><div class="speaker sm"></div></div>
+<div class="langRow"><button id="btnLang" type="button" aria-label="Switch language">🌐 EN</button></div>
+<div class="tagInput">
+<label data-i18n="nickLabel">✍️ 내 태그 (닉네임)</label>
+<input type="text" id="nick" maxlength="12" data-i18n-ph="nickPh" placeholder="예: 붐뱁킬러">
 </div>
-<label style="margin-top:16px">채점 방식</label>
-<div class="seg" id="scoreSeg">
-<button data-score="ai" class="on">🤖 AI 채점</button>
-<button data-score="audience">👥 방청객 투표</button>
+<div class="pickRow">
+<div class="pick">
+<label data-i18n="joinMode">참여 방식</label>
+<div class="seg vinyls" id="roleSeg">
+<button data-role="battler" class="on" data-i18n-html="battler">🎤<br>배틀러</button>
+<button data-role="audience" data-i18n-html="audience">👀<br>방청객</button>
 </div>
-<button class="btn btn-gold" id="btnSolo">🎧 혼자 연습 (AI 채점)</button>
-<button class="btn btn-red" id="btnRandom">⚡ 랜덤 매칭 시작</button>
-<button class="btn btn-gold" id="btnCreate">방 만들고 링크 공유</button>
-<div class="row" style="margin-top:10px">
-<input type="text" id="joinCode" placeholder="방 코드 입력" style="flex:1;text-transform:uppercase">
-<button class="btn btn-ghost" id="btnJoin" style="flex:0 0 110px;margin-top:0">입장</button>
 </div>
-<p class="small" style="margin-top:14px">⚠️ 만 14세 이상 권장. 상대방 음성이 실시간으로 들립니다. 욕설·혐오 발언 시 신고/차단으로 즉시 연결을 끊을 수 있어요. 배틀러는 마이크 권한이 필요합니다 (카메라는 쓰지 않아요).</p>
+<div class="pick alt">
+<label data-i18n="scoreMode">채점 방식</label>
+<div class="seg vinyls" id="scoreSeg">
+<button data-score="ai" class="on" data-i18n-html="aiScore">🤖<br>AI 채점</button>
+<button data-score="audience" data-i18n-html="audVote">👥<br>방청객 투표</button>
 </div>
-<div class="card small"><b style="color:var(--txt)">어떻게 진행되나요?</b><br>랜덤 비트가 깔리고 30초씩 번갈아 2라운드 프리스타일. 내 차례가 아니면 마이크가 자동으로 꺼져요. 방청객은 최대 10명까지 들어와 투표할 수 있고, AI 채점은 음성 인식으로 라임·플로우를 분석해요 (브라우저 지원 시).</div>
+</div>
+</div>
+<div class="bigBattle"><button class="btn" id="btnRandom" data-i18n-aria="randomStartAria" aria-label="랜덤 매칭 시작"><span class="disc" aria-hidden="true"></span><span class="vlabel">⚡<span class="hole" aria-hidden="true"></span><span data-i18n-html="randomStart">랜덤 매칭<br>시작</span></span></button></div>
+<div class="sideBtns">
+<button class="btn btn-gold" id="btnSolo" data-i18n="solo">🎧 혼자 연습 (AI 채점)</button>
+<button class="btn btn-gold" id="btnCreate" data-i18n="createRoom">방 만들고 링크 공유</button>
+</div>
+<div class="ticket">
+<input type="text" id="joinCode" data-i18n-ph="roomCodePh" placeholder="방 코드 입력">
+<button class="btn btn-ghost" id="btnJoin" data-i18n="join">입장</button>
+</div>
+<p class="warnSticker" data-i18n="warn">⚠️ 만 14세 이상 권장. 상대방 음성이 실시간으로 들립니다. 욕설·혐오 발언 시 신고/차단으로 즉시 연결을 끊을 수 있어요. 배틀러는 마이크 권한이 필요합니다 (카메라는 쓰지 않아요).</p>
+<div class="howto" data-i18n-html="howto"><b>어떻게 진행되나요?</b><br>랜덤 비트가 깔리고 30초씩 번갈아 2라운드 프리스타일. 내 차례가 아니면 마이크가 자동으로 꺼져요. 방청객은 최대 10명까지 들어와 투표할 수 있고, AI 채점은 음성 인식으로 라임·플로우를 분석해요 (브라우저 지원 시).</div>
 </section>
 
 <section id="scrRoom" class="hidden">
-<div class="status" id="statusBox"><span class="spin"></span>연결 중…</div>
+<div class="status" id="statusBox"><span class="spin"></span><span data-i18n="connecting">연결 중…</span></div>
 <div class="card" id="shareCard">
-<label>친구 초대 링크 (방청객 최대 10명)</label>
+<label data-i18n="inviteLabel">친구 초대 링크 (방청객 최대 10명)</label>
 <div class="row">
 <input type="text" id="shareLink" readonly style="flex:1;font-size:13px">
-<button class="btn btn-gold" id="btnCopy" style="flex:0 0 96px;margin-top:0">복사</button>
+<button class="btn btn-gold" id="btnCopy" style="flex:0 0 96px;margin-top:0" data-i18n="copy">복사</button>
 </div>
 <p class="small" id="roomCodeTxt" style="margin-top:8px"></p>
 </div>
@@ -184,28 +258,28 @@ code{border:2px solid #000;font-family:'Bungee',monospace}
 <div class="vsmid">VS</div>
 <div class="fighter blue" id="fBlue"><div class="who">BLUE</div><div class="nick" id="nickBlue">?</div><div class="score" id="scoreBlue">-</div><div class="meter"><i id="meterBlue"></i></div></div>
 </div>
-<button class="btn btn-red hidden" id="btnStart">🔥 배틀 시작 (비트 랜덤)</button>
+<button class="btn btn-red hidden" id="btnStart" data-i18n="startBattle">🔥 배틀 시작 (비트 랜덤)</button>
 <p class="small" id="hostHint" style="text-align:center;margin-top:8px"></p>
 </div>
 <div class="card hidden" id="voteCard">
-<label>🗳️ 누구의 벌스가 더 좋았나요? (라운드마다 투표)</label>
+<label data-i18n="voteLabel">🗳️ 누구의 벌스가 더 좋았나요? (라운드마다 투표)</label>
 <div class="voteBtns"><button id="voteRed">🔴 RED</button><button id="voteBlue">🔵 BLUE</button></div>
-<label style="margin-top:12px">점수 슬라이더 (0~100, 선택한 쪽에 반영)</label>
+<label style="margin-top:12px" data-i18n="voteSlider">점수 슬라이더 (0~100, 선택한 쪽에 반영)</label>
 <input type="range" id="voteSlider" min="0" max="100" value="80">
 <p class="small" id="voteInfo"></p>
 </div>
 <div class="card hidden" id="aiCard">
-<label>🤖 AI 채점 (실험 기능 · 음성 인식 기반 휴리스틱)</label>
+<label data-i18n="aiLabel">🤖 AI 채점 (실험 기능 · 음성 인식 기반 휴리스틱)</label>
 <div id="transcript">아직 인식된 가사가 없어요.</div>
 <p class="small" id="aiInfo"></p>
 </div>
-<div class="card"><label>참가자</label><div class="roster" id="roster"></div></div>
-<button class="btn btn-ghost" id="btnSwitchRole">👀 방청객으로 전환</button>
+<div class="card"><label data-i18n="participants">참가자</label><div class="roster" id="roster"></div></div>
+<button class="btn btn-ghost" id="btnSwitchRole" data-i18n="toAudience">👀 방청객으로 전환</button>
 <div class="row">
-<button class="btn btn-ghost" id="btnMute">🔇 내 마이크 끄기</button>
-<button class="btn btn-ghost danger" id="btnReport">🚨 신고·차단</button>
+<button class="btn btn-ghost" id="btnMute" data-i18n="muteOff">🔇 내 마이크 끄기</button>
+<button class="btn btn-ghost danger" id="btnReport" data-i18n="report">🚨 신고·차단</button>
 </div>
-<button class="btn btn-ghost" id="btnLeave">나가기</button>
+<button class="btn btn-ghost" id="btnLeave" data-i18n="leave">나가기</button>
 </section>
 
 <section id="scrSolo" class="hidden">
@@ -213,33 +287,33 @@ code{border:2px solid #000;font-family:'Bungee',monospace}
 <div id="soloPhase">준비 중</div>
 <div id="soloTimer">--</div>
 <div id="soloBeat"></div>
-<p class="small" style="text-align:center;margin-top:10px">비트에 맞춰 30초 프리스타일! 끝나면 AI가 플로우·라임·어휘·에너지를 채점해요.</p>
+<p class="small" style="text-align:center;margin-top:10px" data-i18n="soloIntro">비트에 맞춰 30초 프리스타일! 끝나면 AI가 플로우·라임·어휘·에너지를 채점해요.</p>
 </div>
 <div class="card">
-<label>🎤 인식된 가사</label>
+<label data-i18n="lyricsLabel">🎤 인식된 가사</label>
 <div id="soloTranscript">아직 인식된 가사가 없어요.</div>
 </div>
 <div class="card hidden" id="soloResult">
 <div id="soloScore">0</div>
 <p class="small" id="soloGrade" style="text-align:center;margin:8px 0 16px"></p>
-<div class="scoreRow"><span>플로우</span><span id="soloFlowTxt"></span></div><div class="scoreBar"><i id="soloFlowBar"></i></div>
-<div class="scoreRow"><span>라임</span><span id="soloRhymeTxt"></span></div><div class="scoreBar"><i id="soloRhymeBar"></i></div>
-<div class="scoreRow"><span>어휘</span><span id="soloVocabTxt"></span></div><div class="scoreBar"><i id="soloVocabBar"></i></div>
-<div class="scoreRow"><span>에너지</span><span id="soloEnergyTxt"></span></div><div class="scoreBar"><i id="soloEnergyBar"></i></div>
+<div class="scoreRow"><span data-i18n="flow">플로우</span><span id="soloFlowTxt"></span></div><div class="scoreBar"><i id="soloFlowBar"></i></div>
+<div class="scoreRow"><span data-i18n="rhyme">라임</span><span id="soloRhymeTxt"></span></div><div class="scoreBar"><i id="soloRhymeBar"></i></div>
+<div class="scoreRow"><span data-i18n="vocab">어휘</span><span id="soloVocabTxt"></span></div><div class="scoreBar"><i id="soloVocabBar"></i></div>
+<div class="scoreRow"><span data-i18n="energy">에너지</span><span id="soloEnergyTxt"></span></div><div class="scoreBar"><i id="soloEnergyBar"></i></div>
 <p class="small" id="soloDetail"></p>
-<button class="btn btn-gold" id="btnSoloRetry">🔁 같은 비트로 다시 하기</button>
-<button class="btn btn-red" id="btnSoloNewBeat">🎲 새 비트로 연습</button>
+<button class="btn btn-gold" id="btnSoloRetry" data-i18n="soloRetry">🔁 같은 비트로 다시 하기</button>
+<button class="btn btn-red" id="btnSoloNewBeat" data-i18n="soloNewBeat">🎲 새 비트로 연습</button>
 </div>
-<button class="btn btn-ghost" id="btnSoloStop">그만하고 홈으로</button>
+<button class="btn btn-ghost" id="btnSoloStop" data-i18n="soloStop">그만하고 홈으로</button>
 </section>
 
 <section id="scrResult" class="hidden">
 <div class="card">
 <div class="winner" id="winnerTxt">🏆</div>
 <p class="small" id="resultDetail" style="text-align:center;margin-top:10px"></p>
-<button class="btn btn-gold" id="btnRematch">🔁 같은 방에서 재대결</button>
-<button class="btn btn-red" id="btnAgain">⚡ 새 랜덤 매칭</button>
-<button class="btn btn-ghost" id="btnHome">홈으로</button>
+<button class="btn btn-gold" id="btnRematch" data-i18n="rematch">🔁 같은 방에서 재대결</button>
+<button class="btn btn-red" id="btnAgain" data-i18n="again">⚡ 새 랜덤 매칭</button>
+<button class="btn btn-ghost" id="btnHome" data-i18n="home">홈으로</button>
 </div>
 </section>
 </div>
@@ -250,6 +324,58 @@ code{border:2px solid #000;font-family:'Bungee',monospace}
 const $=id=>document.getElementById(id);
 const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600);};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+/* ============ I18N (KO default / EN) ============ */
+const I18N={
+ko:{docTitle:'RAP BATTLE — 프리스타일 랩 배틀',metaDesc:'모르는 사람과 실시간 음성 프리스타일 랩 배틀. 무료 비트, 방청객 투표, AI 채점.',
+tagline:'실시간 음성 프리스타일',nickLabel:'✍️ 내 태그 (닉네임)',nickPh:'예: 붐뱁킬러',joinMode:'참여 방식',battler:'🎤<br>배틀러',audience:'👀<br>방청객',scoreMode:'채점 방식',aiScore:'🤖<br>AI 채점',audVote:'👥<br>방청객 투표',randomStartAria:'랜덤 매칭 시작',randomStart:'랜덤 매칭<br>시작',solo:'🎧 혼자 연습 (AI 채점)',createRoom:'방 만들고 링크 공유',roomCodePh:'방 코드 입력',join:'입장',
+warn:'⚠️ 만 14세 이상 권장. 상대방 음성이 실시간으로 들립니다. 욕설·혐오 발언 시 신고/차단으로 즉시 연결을 끊을 수 있어요. 배틀러는 마이크 권한이 필요합니다 (카메라는 쓰지 않아요).',
+howto:'<b>어떻게 진행되나요?</b><br>랜덤 비트가 깔리고 30초씩 번갈아 2라운드 프리스타일. 내 차례가 아니면 마이크가 자동으로 꺼져요. 방청객은 최대 10명까지 들어와 투표할 수 있고, AI 채점은 음성 인식으로 라임·플로우를 분석해요 (브라우저 지원 시).',
+connecting:'연결 중…',inviteLabel:'친구 초대 링크 (방청객 최대 10명)',copy:'복사',waiting:'대기 중',startBattle:'🔥 배틀 시작 (비트 랜덤)',voteLabel:'🗳️ 누구의 벌스가 더 좋았나요? (라운드마다 투표)',voteSlider:'점수 슬라이더 (0~100, 선택한 쪽에 반영)',aiLabel:'🤖 AI 채점 (실험 기능 · 음성 인식 기반 휴리스틱)',noLyrics:'아직 인식된 가사가 없어요.',participants:'참가자',toAudience:'👀 방청객으로 전환',toBattler:'🎤 배틀러로 전환',muteOff:'🔇 내 마이크 끄기',muteOn:'🎤 내 마이크 켜기',report:'🚨 신고·차단',leave:'나가기',preparing:'준비 중',soloIntro:'비트에 맞춰 30초 프리스타일! 끝나면 AI가 플로우·라임·어휘·에너지를 채점해요.',lyricsLabel:'🎤 인식된 가사',flow:'플로우',rhyme:'라임',vocab:'어휘',energy:'에너지',soloRetry:'🔁 같은 비트로 다시 하기',soloNewBeat:'🎲 새 비트로 연습',soloStop:'그만하고 홈으로',rematch:'🔁 같은 방에서 재대결',again:'⚡ 새 랜덤 매칭',home:'홈으로',
+micNeeded:'마이크 권한이 필요해요. 브라우저 설정에서 허용해 주세요.',micNeededShort:'마이크 권한이 필요해요.',audMode:'방청객 모드예요 👀',battlerMode:'배틀러로 참가해요 🎤',roleBattle:'배틀 중에는 역할을 바꿀 수 없어요',roleFull:'배틀러 자리가 이미 찼어요',audFull:'방청객이 가득 찼어요 (최대 10명)',roleDenied:'역할을 바꿀 수 없어요',busy:'상대가 이미 배틀 중이에요. 다시 매칭합니다…',blocked:'연결이 차단됐어요',peerNotFound:'상대를 찾을 수 없어요. 코드/링크를 확인해 주세요.',
+roomCode:'방 코드 <code>{code}</code> · 링크를 공유하면 방청객/상대가 바로 들어와요',roomOpened:'방이 열렸어요. 링크를 공유하거나 상대를 기다리세요 🎤',joiningRoom:'방에 입장 중…',roomNotFound:'방을 찾을 수 없어요. 코드가 맞는지, 방장이 접속 중인지 확인해 주세요.',findingRandom:'랜덤 상대를 찾는 중…',waitingRandom:'상대를 기다리는 중… (다른 사람이 랜덤 매칭을 누르면 연결돼요)',connectingPeer:'상대와 연결 중…',matchBusy:'지금은 매칭이 몰려 있어요. 잠시 후 다시 시도해 주세요.',
+hostWait:'배틀러가 2명이 되면 시작할 수 있어요',hostReady:'준비 완료! 시작 버튼을 누르세요',guestWait:'방장이 시작하면 자동으로 진행돼요',me:' (나)',readyStatus:'배틀러 2명 준비 완료 🔥 방청객 {aud}/{max}',waitingStatus:'배틀러 대기 중 ({n}/2) · 방청객 {aud}/{max}',
+startingSoon:'🎤 곧 시작합니다…',turnPhase:'라운드 {round} · {nick}의 차례 🔥',votePhase:'라운드 {round} 종료 · 투표/교체 시간 🗳️',aiMine:'내 AI 점수 {total}점 (플로우 {flow} · 라임 {rhyme} · 어휘 {vocab} · 에너지 {energy})',aiFallback:' · 음성 인식 미지원/무음이라 에너지 위주로 채점됐어요',votesDetail:'방청객 투표 {n}표',aiDetail:'AI 채점 반영',winner:'🏆 {nick} 승리!',draw:'🤝 무승부!',
+soloSoon:'🎤 {nick}, 곧 시작합니다…',soloLive:'🔥 프리스타일 중!',soloDone:'✅ 연습 종료!',grade80:'🏆 무대 체질이에요!',grade60:'🔥 꽤 뜨거웠어요',grade40:'🎤 감이 오고 있어요',grade0:'🌱 비트를 타는 연습부터 차근차근',soloDetail:'인식된 줄 {lines}줄 · 속도 약 {rate} 음절/초',soloFallback:' · 음성 인식 미지원/무음이라 에너지 위주로 채점됐어요 (Chrome 권장)',rapper:'래퍼',
+matchFail:'매칭에 실패했어요. 네트워크를 확인해 주세요.',createFail:'방 만들기에 실패했어요.',enterCode:'방 코드를 입력해 주세요',joinFail:'입장에 실패했어요.',linkCopied:'링크가 복사됐어요 🔗',voteWait:'배틀이 시작되면 투표할 수 있어요',voted:'{nick}에게 {score}점 투표했어요 (다시 누르면 변경)',reportConfirm:'상대를 신고하고 차단할까요? 연결이 즉시 끊기고, 이 기기에서는 다시 매칭되지 않아요.',reportDone:'차단했어요. 연결을 종료합니다.',inviteToast:'초대 링크로 들어왔어요. 닉네임을 정하고 입장하면 배틀러(BLUE)로 참가해요 🎤'},
+en:{docTitle:'RAP BATTLE — Freestyle Rap Battle',metaDesc:'Real-time voice freestyle rap battles with strangers. Free beats, audience voting, and AI scoring.',
+tagline:'REAL-TIME VOICE FREESTYLE',nickLabel:'✍️ MY TAG (NICKNAME)',nickPh:'e.g. BoomBapKiller',joinMode:'JOIN AS',battler:'🎤<br>BATTLER',audience:'👀<br>AUDIENCE',scoreMode:'SCORING',aiScore:'🤖<br>AI SCORE',audVote:'👥<br>AUDIENCE VOTE',randomStartAria:'Start random match',randomStart:'RANDOM<br>MATCH',solo:'🎧 SOLO PRACTICE (AI SCORE)',createRoom:'CREATE ROOM & SHARE LINK',roomCodePh:'Enter room code',join:'JOIN',
+warn:'⚠️ Recommended for ages 14+. You will hear the other person live. Use report/block to disconnect instantly for abuse or hate speech. Battlers need microphone permission (no camera is used).',
+howto:'<b>How does it work?</b><br>A random beat drops and you trade 30-second freestyles over 2 rounds. Your mic auto-mutes when it is not your turn. Up to 10 audience members can join and vote, and AI scoring analyzes rhyme and flow via speech recognition (when supported).',
+connecting:'Connecting…',inviteLabel:'INVITE LINK (UP TO 10 AUDIENCE)',copy:'COPY',waiting:'Waiting',startBattle:'🔥 START BATTLE (RANDOM BEAT)',voteLabel:'🗳️ Whose verse was better? (Vote each round)',voteSlider:'Score slider (0–100, applies to your pick)',aiLabel:'🤖 AI SCORING (Experimental · speech-recognition heuristic)',noLyrics:'No lyrics recognized yet.',participants:'PARTICIPANTS',toAudience:'👀 Switch to audience',toBattler:'🎤 Switch to battler',muteOff:'🔇 Mute my mic',muteOn:'🎤 Unmute my mic',report:'🚨 Report · Block',leave:'Leave',preparing:'Getting ready',soloIntro:'Freestyle for 30 seconds over the beat! Then AI scores your flow, rhyme, vocabulary, and energy.',lyricsLabel:'🎤 RECOGNIZED LYRICS',flow:'Flow',rhyme:'Rhyme',vocab:'Vocabulary',energy:'Energy',soloRetry:'🔁 Retry same beat',soloNewBeat:'🎲 Practice with a new beat',soloStop:'Stop and go home',rematch:'🔁 Rematch in this room',again:'⚡ New random match',home:'Home',
+micNeeded:'Microphone permission is required. Please allow it in your browser settings.',micNeededShort:'Microphone permission is required.',audMode:'You are in audience mode 👀',battlerMode:'You are joining as a battler 🎤',roleBattle:'You cannot switch roles during a battle',roleFull:'Both battler slots are taken',audFull:'Audience is full (max 10)',roleDenied:'Cannot switch roles',busy:'That player is already battling. Rematching…',blocked:'Connection blocked',peerNotFound:'Could not find that player. Check the code/link.',
+roomCode:'Room code <code>{code}</code> · Share the link so audience/opponents can jump right in',roomOpened:'Room is open. Share the link or wait for an opponent 🎤',joiningRoom:'Joining room…',roomNotFound:'Room not found. Check the code and whether the host is online.',findingRandom:'Finding a random opponent…',waitingRandom:'Waiting for an opponent… (you will connect when someone hits random match)',connectingPeer:'Connecting to opponent…',matchBusy:'Matching is busy right now. Please try again shortly.',
+hostWait:'You can start once there are 2 battlers',hostReady:'Ready! Hit the start button',guestWait:'It will start automatically when the host begins',me:' (me)',readyStatus:'2 battlers ready 🔥 Audience {aud}/{max}',waitingStatus:'Waiting for battlers ({n}/2) · Audience {aud}/{max}',
+startingSoon:'🎤 Starting soon…',turnPhase:'Round {round} · {nick} is up 🔥',votePhase:'Round {round} over · Vote / switch time 🗳️',aiMine:'My AI score: {total} (Flow {flow} · Rhyme {rhyme} · Vocabulary {vocab} · Energy {energy})',aiFallback:' · Speech recognition unsupported/silent, so scoring leaned on energy',votesDetail:'Audience votes: {n}',aiDetail:'AI scoring included',winner:'🏆 {nick} wins!',draw:'🤝 Draw!',
+soloSoon:'🎤 {nick}, starting soon…',soloLive:'🔥 Freestyling!',soloDone:'✅ Practice complete!',grade80:'🏆 Born for the stage!',grade60:'🔥 That was hot',grade40:'🎤 You are finding the pocket',grade0:'🌱 Start by riding the beat, step by step',soloDetail:'Recognized lines: {lines} · Speed ≈ {rate} syllables/sec',soloFallback:' · Speech recognition unsupported/silent, so scoring leaned on energy (Chrome recommended)',rapper:'Rapper',
+matchFail:'Matching failed. Check your network.',createFail:'Failed to create the room.',enterCode:'Please enter a room code',joinFail:'Failed to join.',linkCopied:'Link copied 🔗',voteWait:'You can vote once the battle starts',voted:'Voted {score} for {nick} (tap again to change)',reportConfirm:'Report and block this player? The connection ends immediately and you will not be matched again on this device.',reportDone:'Blocked. Ending the connection.',inviteToast:'You came in via an invite link. Pick a nickname and join as the BLUE battler 🎤'}};
+let LANG=localStorage.getItem('rb_lang')==='en'?'en':'ko';
+function t(key,params){let str=(I18N[LANG]&&I18N[LANG][key])||I18N.ko[key]||key;if(params)Object.keys(params).forEach(k=>{str=str.split('{'+k+'}').join(params[k]);});return str;}
+function applyLang(lang){
+  LANG=lang==='en'?'en':'ko';localStorage.setItem('rb_lang',LANG);
+  document.documentElement.lang=LANG;document.title=t('docTitle');
+  const md=document.querySelector('meta[name="description"]');if(md)md.setAttribute('content',t('metaDesc'));
+  document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n);});
+  document.querySelectorAll('[data-i18n-html]').forEach(el=>{el.innerHTML=t(el.dataset.i18nHtml);});
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=t(el.dataset.i18nPh);});
+  document.querySelectorAll('[data-i18n-aria]').forEach(el=>{el.setAttribute('aria-label',t(el.dataset.i18nAria));});
+  $('btnLang').textContent=LANG==='ko'?'🌐 EN':'🌐 KO';
+  if(typeof renderStatus==='function')renderStatus();
+  if(typeof renderRoomCode==='function')renderRoomCode();
+  if(typeof S!=='undefined'){
+    $('btnSwitchRole').textContent=t(S.role==='battler'?'toAudience':'toBattler');
+    $('btnMute').textContent=t(S.muted?'muteOn':'muteOff');
+    if(!$('scrRoom').classList.contains('hidden'))renderRoom();
+    if(S.battle)$('beatInfo').textContent='🎧 '+beatName(S.battle.beat)+' · '+BEATS[S.battle.beat].bpm+' BPM';
+    if(S._aiScore)renderAiInfo();
+    if(S._voteInfo)renderVoteInfo();
+    if(S._lastResult&&!$('scrResult').classList.contains('hidden'))renderResult(S._lastResult);
+  }
+  if(typeof soloBeatIdx!=='undefined'&&soloBeatIdx!=null)$('soloBeat').textContent='🎧 '+beatName(soloBeatIdx)+' · '+BEATS[soloBeatIdx].bpm+' BPM';
+  if(typeof lastSoloScore!=='undefined'&&lastSoloScore&&!$('soloResult').classList.contains('hidden')){renderSoloResult(lastSoloScore);$('soloPhase').textContent=t('soloDone');}
+  if(!transcript){$('transcript').textContent=t('noLyrics');$('soloTranscript').textContent=t('noLyrics');}
+}
+
 
 /* ============ BEAT ENGINE (WebAudio procedural) ============ */
 const BEATS=[
@@ -266,6 +392,8 @@ const BEATS=[
  {name:'Southern 바운스',bpm:88,swing:.16,kick:[0,6,8,14],snare:[4,12],hatPat:[2,1,1,0,2,1,1,0,2,1,1,0,2,1,1,1],open:[10],bass:[0,-1,-1,-1,0,-1,3,-1,5,-1,-1,-1,3,-1,0,-1],root:49,chord:[0,3,7,10],stab:[4,12],vinyl:0},
  {name:'Phonk 드리프트',bpm:130,swing:0,kick:[0,6,10],snare:[8],hatPat:[2,1,2,1,2,1,2,3,2,1,2,1,2,1,3,1],open:[],bass:[0,-1,-1,0,-1,-1,0,-1,0,-1,-1,1,-1,-1,0,-1],root:41.2,chord:[0,3,7],stab:[0,6],vinyl:.7,roll:[15]}
 ];
+const BEAT_EN=['Boom Bap Classic','Boom Bap Jazz','Trap Hard','Trap Melodic','Drill Dark','UK Drill','West Coast Funk','Old School Party','Lo-fi Chill','East Coast Hardcore','Southern Bounce','Phonk Drift'];
+function beatName(i){return LANG==='en'?(BEAT_EN[i]||BEATS[i].name):BEATS[i].name;}
 let AC=null,beatTimer=null,beatStep=0,nextStepTime=0,curBeat=null,noiseBuf=null,master=null,barCount=0;
 function audioCtx(){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();noiseBuf=AC.createBuffer(1,AC.sampleRate*0.5,AC.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
   master=AC.createGain();master.gain.value=0.9;const comp=AC.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=6;master.connect(comp).connect(AC.destination);}
@@ -323,7 +451,7 @@ function startAiCapture(stream,transcriptId){
     const buf=new Uint8Array(analyser.frequencyBinCount);
     energyTimer=setInterval(()=>{analyser.getByteTimeDomainData(buf);let s=0;for(let i=0;i<buf.length;i++){const v=(buf[i]-128)/128;s+=v*v;}energySamples.push(Math.sqrt(s/buf.length));},120);
   }catch(e){}
-  if(SR){try{recog=new SR();recog.lang='ko-KR';recog.continuous=true;recog.interimResults=false;
+  if(SR){try{recog=new SR();recog.lang=LANG==='en'?'en-US':'ko-KR';recog.continuous=true;recog.interimResults=false;
     recog.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal){transcript+=e.results[i][0].transcript.trim()+'\n';$(transcriptId||'transcript').textContent=transcript;}}};
     recog.onerror=()=>{};recog.onend=()=>{if(recog&&recog._want)try{recog.start();}catch(e){}};
     recog._want=true;recog.start();}catch(e){recog=null;}}
@@ -355,14 +483,16 @@ function myInfo(){return{id:S.myId,nick:S.nick,role:S.role,seq:S.seq,host:S.isHo
 function rosterList(){return[myInfo(),...[...S.peers.values()].filter(p=>p.id!==S.myId)].sort((a,b)=>(a.seq??999)-(b.seq??999));}
 function battlers(){return rosterList().filter(p=>p.role==='battler');}
 function audience(){return rosterList().filter(p=>p.role==='audience');}
-function setStatus(html){$('statusBox').innerHTML=html;}
+let statusState={key:'connecting',params:{},spin:true};
+function setStatus(key,params,spin){statusState={key,params:params||{},spin:!!spin};renderStatus();}
+function renderStatus(){$('statusBox').innerHTML=(statusState.spin?'<span class="spin"></span>':'')+escapeHtml(t(statusState.key,statusState.params));}
 function show(id){['scrHome','scrRoom','scrResult','scrSolo'].forEach(x=>$(x).classList.toggle('hidden',x!==id));window.scrollTo(0,0);}
 
 async function getMic(force){
   if(S.role!=='battler'&&!force)return null;
   if(S.localStream)return S.localStream;
   try{S.localStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true},video:false});}
-  catch(e){toast('마이크 권한이 필요해요. 브라우저 설정에서 허용해 주세요.');throw e;}
+  catch(e){toast(t('micNeeded'));throw e;}
   return S.localStream;
 }
 function setMicEnabled(on){if(S.localStream)S.localStream.getAudioTracks().forEach(t=>t.enabled=on&&!S.muted);}
@@ -440,7 +570,7 @@ function handleMsg(from,msg){
     (msg.peers||[]).forEach(p=>{
       if(p.id===S.myId){ // host assigned my slot/role
         if(typeof p.seq==='number')S.seq=p.seq;
-        if(p.role&&p.role!==S.role){S.role=p.role;applyMyRole();toast(S.role==='audience'?'방청객 모드예요 👀':'배틀러로 참가해요 🎤');}
+        if(p.role&&p.role!==S.role){S.role=p.role;applyMyRole();toast(t(S.role==='audience'?'audMode':'battlerMode'));}
       }else{S.peers.set(p.id,p);connectTo(p.id);}
     });
     if(msg.scoreMode)S.scoreMode=msg.scoreMode;
@@ -451,18 +581,18 @@ function handleMsg(from,msg){
     if(!S.isHost)return;
     const target=msg.role,info=S.peers.get(from);
     if(!info||(target!=='battler'&&target!=='audience')||info.role===target)return;
-    if(S.battle){sendTo(from,{t:'roleDenied',reason:'배틀 중에는 역할을 바꿀 수 없어요'});return;}
-    if(target==='battler'&&battlers().length>=2){sendTo(from,{t:'roleDenied',reason:'배틀러 자리가 이미 찼어요'});return;}
-    if(target==='audience'&&audience().length>=MAX_AUD){sendTo(from,{t:'roleDenied',reason:'방청객이 가득 찼어요 (최대 10명)'});return;}
+    if(S.battle){sendTo(from,{t:'roleDenied',reasonKey:'roleBattle'});return;}
+    if(target==='battler'&&battlers().length>=2){sendTo(from,{t:'roleDenied',reasonKey:'roleFull'});return;}
+    if(target==='audience'&&audience().length>=MAX_AUD){sendTo(from,{t:'roleDenied',reasonKey:'audFull'});return;}
     info.role=target;
     if(target==='battler')info.seq=1+Math.max(0,...[...S.peers.values()].map(x=>x.seq||0),S.seq||0); // newcomer takes BLUE
     S.peers.set(from,info);
     broadcastRoster();renderRoom();
   }
-  else if(msg.t==='roleDenied'){toast(msg.reason||'역할을 바꿀 수 없어요');}
-  else if(msg.t==='busy'){toast('상대가 이미 배틀 중이에요. 다시 매칭합니다…');leaveRoom(true);setTimeout(()=>randomMatch(),600);}
-  else if(msg.t==='full'){toast('방청객이 가득 찼어요 (최대 10명)');leaveRoom();}
-  else if(msg.t==='blocked'){toast('연결이 차단됐어요');leaveRoom();}
+  else if(msg.t==='roleDenied'){toast(msg.reasonKey?t(msg.reasonKey):(msg.reason||t('roleDenied')));}
+  else if(msg.t==='busy'){toast(t('busy'));leaveRoom(true);setTimeout(()=>randomMatch(),600);}
+  else if(msg.t==='full'){toast(t('audFull'));leaveRoom();}
+  else if(msg.t==='blocked'){toast(t('blocked'));leaveRoom();}
   else if(msg.t==='start'){applyBattle(msg.battle);}
   else if(msg.t==='vote'){if(S.isHost&&S.battle){S.battle.votes[from]=msg.vote;broadcast({t:'votes',votes:S.battle.votes});renderScores();}}
   else if(msg.t==='votes'){if(S.battle){S.battle.votes=msg.votes;renderScores();}}
@@ -494,7 +624,7 @@ function wirePeer(p){
     call.on('close',()=>S.calls.delete(call.peer));
   });
   p.on('disconnected',()=>{try{p.reconnect();}catch(e){}});
-  p.on('error',e=>{if(e.type==='peer-unavailable')toast('상대를 찾을 수 없어요. 코드/링크를 확인해 주세요.');});
+  p.on('error',e=>{if(e.type==='peer-unavailable')toast(t('peerNotFound'));});
 }
 
 /* ============ ROOM ENTRY ============ */
@@ -506,53 +636,54 @@ function enterRoomUI(){
   if(isRoom){
     const link=location.origin+location.pathname+'?room='+roomCodeFromId(S.roomId);
     $('shareLink').value=link;
-    $('roomCodeTxt').innerHTML='방 코드 <code>'+roomCodeFromId(S.roomCode||S.roomId)+'</code> · 링크를 공유하면 방청객/상대가 바로 들어와요';
+    renderRoomCode();
   }
   $('aiCard').classList.toggle('hidden',!(S.scoreMode==='ai'));
   renderRoom();
 }
+function renderRoomCode(){if(S.roomId&&S.roomId.startsWith('rapbattle-room-'))$('roomCodeTxt').innerHTML=t('roomCode',{code:escapeHtml(roomCodeFromId(S.roomCode||S.roomId))});}
 async function createRoom(){
   await getMic();
   const code=Math.random().toString(36).slice(2,8).toUpperCase();
   S.isHost=true;S.seq=0;S.roomId='rapbattle-room-'+code.toLowerCase();
   wirePeer(await newPeer(S.roomId));
   enterRoomUI();
-  setStatus('방이 열렸어요. 링크를 공유하거나 상대를 기다리세요 🎤');
+  setStatus('roomOpened');
 }
 async function joinRoom(code){
   await getMic();
   S.isHost=false;S.roomId='rapbattle-room-'+code.trim().toLowerCase();
   wirePeer(await newPeer());
   enterRoomUI();
-  setStatus('<span class="spin"></span>방에 입장 중…');
+  setStatus('joiningRoom',{},true);
   connectTo(S.roomId);
-  setTimeout(()=>{if(S.conns.size===0)setStatus('방을 찾을 수 없어요. 코드가 맞는지, 방장이 접속 중인지 확인해 주세요.');},8000);
+  setTimeout(()=>{if(S.conns.size===0)setStatus('roomNotFound');},8000);
 }
 /* Random match: claim a lobby slot ID; if taken, that peer is waiting -> connect to them. */
 async function randomMatch(){
   S.role='battler';await getMic();
   show('scrRoom');$('shareCard').classList.add('hidden');
-  setStatus('<span class="spin"></span>랜덤 상대를 찾는 중…');
+  setStatus('findingRandom',{},true);
   for(let slot=1;slot<=20;slot++){
     const lobbyId='rapbattle-lobby-'+slot;
     try{
       const p=await newPeer(lobbyId);
       S.isHost=true;S.seq=0;S.roomId=lobbyId;wirePeer(p);enterRoomUI();
-      setStatus('<span class="spin"></span>상대를 기다리는 중… (다른 사람이 랜덤 매칭을 누르면 연결돼요)');
+      setStatus('waitingRandom',{},true);
       return;
     }catch(e){
       if(e&&e.type==='unavailable-id'){
         // someone is waiting in this slot -> join them
         S.isHost=false;S.roomId=lobbyId;
         wirePeer(await newPeer());enterRoomUI();
-        setStatus('<span class="spin"></span>상대와 연결 중…');
+        setStatus('connectingPeer',{},true);
         connectTo(lobbyId);
         return;
       }
       throw e;
     }
   }
-  toast('지금은 매칭이 몰려 있어요. 잠시 후 다시 시도해 주세요.');
+  toast(t('matchBusy'));
 }
 function leaveRoom(silent){
   stopBeat();stopAiCapture();clearInterval(S._tick);
@@ -568,17 +699,17 @@ function maybeShowStart(){
   const bs=battlers();
   const can=S.isHost&&bs.length>=2&&!S.battle;
   $('btnStart').classList.toggle('hidden',!can);
-  $('hostHint').textContent=S.isHost?(bs.length<2?'배틀러가 2명이 되면 시작할 수 있어요':'준비 완료! 시작 버튼을 누르세요'):'방장이 시작하면 자동으로 진행돼요';
+  $('hostHint').textContent=S.isHost?t(bs.length<2?'hostWait':'hostReady'):t('guestWait');
 }
 function renderRoom(){
   const bs=battlers(),aud=audience();
   const red=bs[0],blue=bs[1];
-  $('nickRed').textContent=red?red.nick:'대기 중';
-  $('nickBlue').textContent=blue?blue.nick:'대기 중';
-  $('roster').innerHTML=rosterList().map(p=>'<span class="chip'+(p.role==='audience'?' aud':'')+'">'+(p.role==='audience'?'👀 ':'🎤 ')+escapeHtml(p.nick)+(p.id===S.myId?' (나)':'')+'</span>').join('');
-  if(!S.battle)setStatus(bs.length>=2?'배틀러 2명 준비 완료 🔥 방청객 '+aud.length+'/'+MAX_AUD:'배틀러 대기 중 ('+bs.length+'/2) · 방청객 '+aud.length+'/'+MAX_AUD);
+  $('nickRed').textContent=red?red.nick:t('waiting');
+  $('nickBlue').textContent=blue?blue.nick:t('waiting');
+  $('roster').innerHTML=rosterList().map(p=>'<span class="chip'+(p.role==='audience'?' aud':'')+'">'+(p.role==='audience'?'👀 ':'🎤 ')+escapeHtml(p.nick)+(p.id===S.myId?t('me'):'')+'</span>').join('');
+  if(!S.battle){$('phase').textContent=t('waiting');setStatus(bs.length>=2?'readyStatus':'waitingStatus',{n:bs.length,aud:aud.length,max:MAX_AUD});}
   $('voteCard').classList.toggle('hidden',!(S.role==='audience'&&(S.scoreMode==='audience')));
-  $('btnSwitchRole').textContent=S.role==='battler'?'👀 방청객으로 전환':'🎤 배틀러로 전환';
+  $('btnSwitchRole').textContent=t(S.role==='battler'?'toAudience':'toBattler');
   maybeShowStart();
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -593,10 +724,10 @@ function hostStart(){
 }
 function applyBattle(battle,late){
   S.battle=battle;S.myVote=null;
-  $('voteRed').className='';$('voteBlue').className='';$('voteInfo').textContent='';
+  $('voteRed').className='';$('voteBlue').className='';$('voteInfo').textContent='';S._voteInfo=null;S._aiScore=null;$('aiInfo').textContent='';
   $('nickRed').textContent=battle.redNick;$('nickBlue').textContent=battle.blueNick;
   $('scoreRed').textContent='-';$('scoreBlue').textContent='-';
-  $('beatInfo').textContent='🎧 '+BEATS[battle.beat].name+' · '+BEATS[battle.beat].bpm+' BPM';
+  $('beatInfo').textContent='🎧 '+beatName(battle.beat)+' · '+BEATS[battle.beat].bpm+' BPM';
   $('aiCard').classList.toggle('hidden',!(battle.scoreMode==='ai'));
   show('scrRoom');$('btnStart').classList.add('hidden');
   const delay=Math.max(0,(battle.startAt-Date.now())/1000);
@@ -606,7 +737,7 @@ function applyBattle(battle,late){
   S._tick=setInterval(()=>{
     const now=Date.now();
     const elapsed=(now-battle.startAt)/1000;
-    if(elapsed<0){$('phase').textContent='🎤 곧 시작합니다…';$('timer').textContent=Math.ceil(-elapsed);setMicEnabled(false);return;}
+    if(elapsed<0){$('phase').textContent=t('startingSoon');$('timer').textContent=Math.ceil(-elapsed);setMicEnabled(false);return;}
     const turnLen=TURN_SEC+3; // 30s rap + 3s vote/switch gap
     const turnIdx=Math.floor(elapsed/turnLen);
     const totalTurns=ROUNDS*2;
@@ -618,25 +749,25 @@ function applyBattle(battle,late){
     $('fRed').classList.toggle('turn',turnId===battle.red&&inTurn<TURN_SEC);
     $('fBlue').classList.toggle('turn',turnId===battle.blue&&inTurn<TURN_SEC);
     if(inTurn<TURN_SEC){
-      $('phase').textContent='라운드 '+round+' · '+turnNick+'의 차례 🔥';
+      $('phase').textContent=t('turnPhase',{round,nick:turnNick});
       $('timer').textContent=Math.ceil(TURN_SEC-inTurn);
       setMicEnabled(S.myId===turnId);
       if(S.myId===turnId&&aiStartedFor!==turnIdx&&(battle.scoreMode==='ai')){
         aiStartedFor=turnIdx;startAiCapture(S.localStream);
       }
     }else{
-      $('phase').textContent='라운드 '+round+' 종료 · 투표/교체 시간 🗳️';
+      $('phase').textContent=t('votePhase',{round});
       $('timer').textContent=Math.ceil(turnLen-inTurn);
       setMicEnabled(false);
       if(aiStartedFor===turnIdx){aiStartedFor=-2;stopAiCapture();
-        const sc=aiScore(TURN_SEC);
-        $('aiInfo').textContent='내 AI 점수 '+sc.total+'점 (플로우 '+sc.flow+' · 라임 '+sc.rhyme+' · 어휘 '+sc.vocab+' · 에너지 '+sc.energy+')'+(sc.hasSpeech?'':' · 음성 인식 미지원/무음이라 에너지 위주로 채점됐어요');
+        const sc=aiScore(TURN_SEC);S._aiScore=sc;renderAiInfo();
         const msg={t:'ai',ai:{turn:turnIdx,score:sc.total}};
         if(S.isHost){const prev=(S.battle.ai[S.myId]||{}).score||0;S.battle.ai[S.myId]={score:prev+msg.ai.score};broadCastAi();}else sendTo(hostId(),msg);
       }
     }
   },200);
 }
+function renderAiInfo(){const sc=S._aiScore;if(!sc)return;$('aiInfo').textContent=t('aiMine',sc)+(sc.hasSpeech?'':t('aiFallback'));}
 function hostId(){return S.isHost?S.myId:S.roomId;}
 function broadCastAi(){broadcast({t:'ais',ai:S.battle.ai});renderScores();}
 function currentScores(){
@@ -645,28 +776,32 @@ function currentScores(){
   const votes=Object.values(S.battle.votes||{});
   if(S.battle.scoreMode!=='ai'){
     votes.forEach(v=>{if(v.side==='red')red+=v.score;else blue+=v.score;});
-    parts.push('방청객 투표 '+votes.length+'표');
+    parts.push({key:'votesDetail',params:{n:votes.length}});
   }
   if(S.battle.scoreMode!=='audience'){
     const ai=S.battle.ai||{};
     Object.entries(ai).forEach(([id,a])=>{if(id===S.battle.red)red+=a.score;else if(id===S.battle.blue)blue+=a.score;});
-    parts.push('AI 채점 반영');
+    parts.push({key:'aiDetail',params:{}});
   }
-  return{red,blue,detail:parts.join(' · ')};
+  return{red,blue,detailParts:parts,detail:parts.map(x=>t(x.key,x.params)).join(' · ')};
 }
 function renderScores(){const s=currentScores();$('scoreRed').textContent=s.red;$('scoreBlue').textContent=s.blue;}
 function finishBattle(){
   clearInterval(S._tick);stopBeat();stopAiCapture();setMicEnabled(true);
   const s=currentScores();
-  const result={redNick:S.battle.redNick,blueNick:S.battle.blueNick,red:s.red,blue:s.blue,detail:s.detail};
+  const result={redNick:S.battle.redNick,blueNick:S.battle.blueNick,red:s.red,blue:s.blue,detail:s.detail,detailParts:s.detailParts};
   if(S.isHost)broadcast({t:'result',result});
   showResult(result);
 }
+function renderResult(r){
+  const win=r.red===r.blue?null:(r.red>r.blue?r.redNick:r.blueNick);
+  $('winnerTxt').textContent=win?t('winner',{nick:win}):t('draw');
+  const detail=r.detailParts?r.detailParts.map(x=>t(x.key,x.params)).join(' · '):(r.detail||'');
+  $('resultDetail').innerHTML=escapeHtml(r.redNick)+' <b>'+r.red+'</b> : <b>'+r.blue+'</b> '+escapeHtml(r.blueNick)+'<br>'+escapeHtml(detail);
+}
 function showResult(r){
   clearInterval(S._tick);stopBeat();setMicEnabled(true);
-  const win=r.red===r.blue?null:(r.red>r.blue?r.redNick:r.blueNick);
-  $('winnerTxt').textContent=win?'🏆 '+win+' 승리!':'🤝 무승부!';
-  $('resultDetail').innerHTML=escapeHtml(r.redNick)+' <b>'+r.red+'</b> : <b>'+r.blue+'</b> '+escapeHtml(r.blueNick)+'<br>'+escapeHtml(r.detail||'');
+  S._lastResult=r;renderResult(r);
   S.battle=null;
   show('scrResult');
 }
@@ -684,24 +819,24 @@ async function applyMyRole(){
   renderRoom();
 }
 async function switchRole(){
-  if(S.battle){toast('배틀 중에는 역할을 바꿀 수 없어요');return;}
+  if(S.battle){toast(t('roleBattle'));return;}
   const target=S.role==='battler'?'audience':'battler';
-  if(target==='battler'&&battlers().length>=2){toast('배틀러 자리가 이미 찼어요');return;}
-  if(target==='audience'&&audience().length>=MAX_AUD){toast('방청객이 가득 찼어요 (최대 10명)');return;}
+  if(target==='battler'&&battlers().length>=2){toast(t('roleFull'));return;}
+  if(target==='audience'&&audience().length>=MAX_AUD){toast(t('audFull'));return;}
   if(target==='battler'){try{await getMic(true);}catch(e){return;}} // mic permission before asking host
   if(S.isHost){
     S.role=target;
     if(target==='battler')S.seq=1+Math.max(0,...[...S.peers.values()].map(x=>x.seq||0)); // newcomer takes BLUE
     await applyMyRole();
     broadcastRoster();renderRoom();
-    toast(target==='audience'?'방청객 모드예요 👀':'배틀러로 참가해요 🎤');
+    toast(t(target==='audience'?'audMode':'battlerMode'));
   }else{
     sendTo(hostId(),{t:'role',role:target}); // host validates, assigns slot, broadcasts roster
   }
 }
 
 /* ============ SOLO PRACTICE (no peers, AI scoring) ============ */
-let soloBeatIdx=null;
+let soloBeatIdx=null,lastSoloScore=null;
 async function startSolo(beatIdx){
   readNick();
   const stream=await getMic(true); // force: solo works even if audience role selected
@@ -712,35 +847,38 @@ async function startSolo(beatIdx){
   }else soloBeatIdx=beatIdx;
   show('scrSolo');
   $('soloResult').classList.add('hidden');
-  $('soloTranscript').textContent='아직 인식된 가사가 없어요.';
-  $('soloBeat').textContent='🎧 '+BEATS[soloBeatIdx].name+' · '+BEATS[soloBeatIdx].bpm+' BPM';
+  $('soloTranscript').textContent=t('noLyrics');
+  $('soloBeat').textContent='🎧 '+beatName(soloBeatIdx)+' · '+BEATS[soloBeatIdx].bpm+' BPM';
   const startAt=Date.now()+3500;
   startBeat(soloBeatIdx,3.5);
   clearInterval(S._soloTick);
   let captured=false;
   S._soloTick=setInterval(()=>{
     const elapsed=(Date.now()-startAt)/1000;
-    if(elapsed<0){$('soloPhase').textContent='🎤 '+escapeHtml(S.nick)+', 곧 시작합니다…';$('soloTimer').textContent=Math.ceil(-elapsed);return;}
+    if(elapsed<0){$('soloPhase').textContent=t('soloSoon',{nick:S.nick});$('soloTimer').textContent=Math.ceil(-elapsed);return;}
     if(!captured){captured=true;startAiCapture(stream,'soloTranscript');}
     if(elapsed>=TURN_SEC){finishSolo();return;}
-    $('soloPhase').textContent='🔥 프리스타일 중!';
+    $('soloPhase').textContent=t('soloLive');
     $('soloTimer').textContent=Math.ceil(TURN_SEC-elapsed);
   },200);
 }
-function finishSolo(){
-  clearInterval(S._soloTick);stopBeat();stopAiCapture();
-  $('soloPhase').textContent='✅ 연습 종료!';
-  $('soloTimer').textContent='0';
-  const sc=aiScore(TURN_SEC);
+function renderSoloResult(sc){
+  lastSoloScore=sc;
   $('soloScore').textContent=sc.total;
-  $('soloGrade').textContent=sc.total>=80?'🏆 무대 체질이에요!':sc.total>=60?'🔥 꽤 뜨거웠어요':sc.total>=40?'🎤 감이 오고 있어요':'🌱 비트를 타는 연습부터 차근차근';
+  $('soloGrade').textContent=t(sc.total>=80?'grade80':sc.total>=60?'grade60':sc.total>=40?'grade40':'grade0');
   const setBar=(txt,bar,val,max)=>{$(txt).textContent=val+' / '+max;$(bar).style.width=Math.min(100,val/max*100)+'%';};
   setBar('soloFlowTxt','soloFlowBar',sc.flow,40);
   setBar('soloRhymeTxt','soloRhymeBar',sc.rhyme,30);
   setBar('soloVocabTxt','soloVocabBar',sc.vocab,15);
   setBar('soloEnergyTxt','soloEnergyBar',sc.energy,15);
-  $('soloDetail').textContent='인식된 줄 '+sc.lines+'줄 · 속도 약 '+sc.rate+' 음절/초'+(sc.hasSpeech?'':' · 음성 인식 미지원/무음이라 에너지 위주로 채점됐어요 (Chrome 권장)');
+  $('soloDetail').textContent=t('soloDetail',sc)+(sc.hasSpeech?'':t('soloFallback'));
   $('soloResult').classList.remove('hidden');
+}
+function finishSolo(){
+  clearInterval(S._soloTick);stopBeat();stopAiCapture();
+  $('soloPhase').textContent=t('soloDone');
+  $('soloTimer').textContent='0';
+  renderSoloResult(aiScore(TURN_SEC));
   $('soloResult').scrollIntoView({behavior:'smooth'});
 }
 function stopSolo(){clearInterval(S._soloTick);stopBeat();stopAiCapture();show('scrHome');}
@@ -749,35 +887,36 @@ function stopSolo(){clearInterval(S._soloTick);stopBeat();stopAiCapture();show('
 function segWire(id,attr,cb){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...$(id).children].forEach(x=>x.classList.toggle('on',x===b));cb(b.dataset[attr]);});}
 segWire('roleSeg','role',v=>S.role=v);
 segWire('scoreSeg','score',v=>S.scoreMode=v);
-function readNick(){S.nick=$('nick').value.trim()||('래퍼'+Math.floor(Math.random()*900+100));localStorage.setItem('rb_nick',S.nick);return S.nick;}
+function readNick(){S.nick=$('nick').value.trim()||(t('rapper')+Math.floor(Math.random()*900+100));localStorage.setItem('rb_nick',S.nick);return S.nick;}
 $('nick').value=localStorage.getItem('rb_nick')||'';
-$('btnSolo').onclick=async()=>{try{await startSolo(null,'new');}catch(e){toast('마이크 권한이 필요해요.');show('scrHome');}};
-$('btnSoloRetry').onclick=async()=>{try{await startSolo(soloBeatIdx);}catch(e){toast('마이크 권한이 필요해요.');}};
-$('btnSoloNewBeat').onclick=async()=>{try{await startSolo(null,'new');}catch(e){toast('마이크 권한이 필요해요.');}};
+$('btnSolo').onclick=async()=>{try{await startSolo(null,'new');}catch(e){toast(t('micNeededShort'));show('scrHome');}};
+$('btnSoloRetry').onclick=async()=>{try{await startSolo(soloBeatIdx);}catch(e){toast(t('micNeededShort'));}};
+$('btnSoloNewBeat').onclick=async()=>{try{await startSolo(null,'new');}catch(e){toast(t('micNeededShort'));}};
 $('btnSoloStop').onclick=stopSolo;
-$('btnRandom').onclick=async()=>{readNick();try{await randomMatch();}catch(e){toast('매칭에 실패했어요. 네트워크를 확인해 주세요.');show('scrHome');}};
-$('btnCreate').onclick=async()=>{readNick();try{await createRoom();}catch(e){toast('방 만들기에 실패했어요.');show('scrHome');}};
-$('btnJoin').onclick=async()=>{readNick();const c=$('joinCode').value.trim();if(!c){toast('방 코드를 입력해 주세요');return;}try{await joinRoom(c);}catch(e){toast('입장에 실패했어요.');show('scrHome');}};
-$('btnCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('shareLink').value);toast('링크가 복사됐어요 🔗');}catch(e){$('shareLink').select();document.execCommand('copy');toast('링크가 복사됐어요 🔗');}};
+$('btnRandom').onclick=async()=>{readNick();try{await randomMatch();}catch(e){toast(t('matchFail'));show('scrHome');}};
+$('btnCreate').onclick=async()=>{readNick();try{await createRoom();}catch(e){toast(t('createFail'));show('scrHome');}};
+$('btnJoin').onclick=async()=>{readNick();const c=$('joinCode').value.trim();if(!c){toast(t('enterCode'));return;}try{await joinRoom(c);}catch(e){toast(t('joinFail'));show('scrHome');}};
+$('btnCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('shareLink').value);toast(t('linkCopied'));}catch(e){$('shareLink').select();document.execCommand('copy');toast(t('linkCopied'));}};
 $('btnStart').onclick=hostStart;
+function renderVoteInfo(){if(S._voteInfo)$('voteInfo').textContent=t('voted',S._voteInfo);}
 function castVote(side){
-  if(!S.battle){toast('배틀이 시작되면 투표할 수 있어요');return;}
+  if(!S.battle){toast(t('voteWait'));return;}
   S.myVote={side,score:+$('voteSlider').value};
   $('voteRed').className=side==='red'?'selR':'';$('voteBlue').className=side==='blue'?'selB':'';
-  $('voteInfo').textContent=(side==='red'?S.battle.redNick:S.battle.blueNick)+'에게 '+S.myVote.score+'점 투표했어요 (다시 누르면 변경)';
+  S._voteInfo={nick:side==='red'?S.battle.redNick:S.battle.blueNick,score:S.myVote.score};renderVoteInfo();
   if(S.isHost){S.battle.votes[S.myId]=S.myVote;broadcast({t:'votes',votes:S.battle.votes});renderScores();}
   else sendTo(hostId(),{t:'vote',vote:S.myVote});
 }
 $('voteRed').onclick=()=>castVote('red');
 $('voteBlue').onclick=()=>castVote('blue');
 $('voteSlider').oninput=()=>{if(S.myVote)castVote(S.myVote.side);};
-$('btnMute').onclick=()=>{S.muted=!S.muted;setMicEnabled(!S.battle);$('btnMute').textContent=S.muted?'🎤 내 마이크 켜기':'🔇 내 마이크 끄기';};
+$('btnMute').onclick=()=>{S.muted=!S.muted;setMicEnabled(!S.battle);$('btnMute').textContent=t(S.muted?'muteOn':'muteOff');};
 $('btnReport').onclick=()=>{
   const others=[...S.peers.keys()];
-  if(confirm('상대를 신고하고 차단할까요? 연결이 즉시 끊기고, 이 기기에서는 다시 매칭되지 않아요.')){
+  if(confirm(t('reportConfirm'))){
     others.forEach(id=>S.blocked.add(id));
     localStorage.setItem('rb_blocked',JSON.stringify([...S.blocked]));
-    toast('차단했어요. 연결을 종료합니다.');
+    toast(t('reportDone'));
     leaveRoom();
   }
 };
@@ -787,6 +926,8 @@ $('btnRematch').onclick=()=>{show('scrRoom');broadcast({t:'rematch'});renderRoom
 $('btnAgain').onclick=async()=>{leaveRoom(true);try{await randomMatch();}catch(e){show('scrHome');}};
 $('btnHome').onclick=()=>leaveRoom();
 
+$('btnLang').onclick=()=>applyLang(LANG==='ko'?'en':'ko');
+applyLang(LANG);
 /* Deep link: ?room=CODE (audience by default, battler if slot free is decided by role choice) */
 (function(){
   const q=new URLSearchParams(location.search);
@@ -795,7 +936,7 @@ $('btnHome').onclick=()=>leaveRoom();
     $('joinCode').value=room.toUpperCase();
     S.role='battler'; // link guest takes BLUE if free; host demotes to audience if full. Pick 방청객 above to just watch.
     [...$('roleSeg').children].forEach(b=>b.classList.toggle('on',b.dataset.role==='battler'));
-    toast('초대 링크로 들어왔어요. 닉네임을 정하고 입장하면 배틀러(BLUE)로 참가해요 🎤');
+    toast(t('inviteToast'));
   }
 })();
 </script>
